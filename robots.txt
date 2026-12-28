@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gojeon.cooktalk.blog/sitemap.xml
