@@ -27,12 +27,12 @@ if ready:
 s=s.replace('https://juyeok.cooktalk.blog','/juyeok/')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라
-T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T,re.S)[1];svg=re.search(r'<svg.*?</svg>',T,re.S)[0]
+T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T,re.S)[1];art=re.search(r'<img src="/zarathustra/window.webp"[^>]*>',T)[0]
 font=re.search(r'<link href="https://fonts[^>]*>',T)[0]
-css+='''.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-size:16px}header .home{margin-top:-14px}
-.bar{background:var(--sky);color:light-dark(#2b1230,#fff)}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
+css+='''.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-size:16px}
+.bar{background:var(--wall);color:#33251a}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
 article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}.film{margin:0 0 28px}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film figcaption{margin-top:8px;max-width:320px;font-size:15px;color:var(--mut)}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
-foot='<footer>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 그 이름을 빌려 자기 생각을 말하는 주인공을 만들었습니다. 독일어 원문을 보고 AI(클로드)가 새로 풀어 썼고, 전문가의 감수는 받지 않았습니다.</footer>'
+foot='<footer>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 그 이름을 빌려 자기 생각을 말하는 주인공을 만들었습니다. AI의 도움을 받아 썼습니다. 전문가 감수 전입니다. 창가 그림도 AI로 그렸습니다.</footer>'
 slug=['down','beyond','rope','last-man','three-changes'];P=[]
 for b in (d/'src/zarathustra.txt').read_text().split('# ')[1:]:
     L=[x for x in b.strip().split('\n') if x];t,w=L[0].split(' | ');h=o=say=''
@@ -48,7 +48,7 @@ assert len(P)==len(slug)
 def page(h,body): return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">{h}\n{font}\n<style>{css}</style></head><body>\n{body}\n</body></html>\n'
 def items(cur=-1): return ''.join(f'<li><a href="/zarathustra/{slug[i]}/"{" aria-current=page" if i==cur else ""}>{e(p[0])}</a></li>' for i,p in enumerate(P))
 put('zarathustra/index.html',page(head('나를 넘어서는 차라투스트라, 니체 쉽게 읽기','니체의 『차라투스트라는 이렇게 말했다』 앞부분을 왜 막히는지부터 짚어 쉬운 우리말로 푼 글 다섯 편.','/zarathustra/'),
-f'<header>{svg}<div><a class="home" href="/">읽다 만 고전</a><h1>나를 넘어서는<br>차라투스트라</h1><p>읽다가 덮은 자리를 다섯 편으로 풀었습니다.</p></div></header>\n<main><nav aria-label="글 목록"><ol>{items()}</ol></nav>{foot}</main>'))
+f'<header><div><a class="home" href="/">읽다 만 고전</a><h1>나를 넘어서는<br>차라투스트라</h1><p>읽다가 덮은 자리를 다섯 편으로 풀었습니다.</p></div>{art}</header>\n<main><nav aria-label="글 목록"><ol>{items()}</ol></nav>{foot}</main>'))
 for i,(t,w,h,o,say) in enumerate(P):
     nx=f'<a class="nx" href="/zarathustra/{slug[i+1]}/">다음 글: {e(P[i+1][0])}</a>' if i+1<len(P) else ''
     put(f'zarathustra/{slug[i]}/index.html',page(head(f'{t}, 차라투스트라 쉽게 읽기',f'{say} 니체의 차라투스트라 {w}을 쉬운 우리말로 풀었습니다.' if w[-1] in '글' else f'{say} 니체의 차라투스트라 {w}장을 쉬운 우리말로 풀었습니다.' if w[-1].isdigit() else f'{say} 니체의 차라투스트라 가운데 {w}를 쉬운 우리말로 풀었습니다.',f'/zarathustra/{slug[i]}/'),
