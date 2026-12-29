@@ -1,0 +1,28 @@
+"""페이지 규칙 검사. build.py가 끝에 부른다. 어긋난 쪽이 있으면 멈추고 알려 준다. 규칙은 README의 '페이지 규칙'"""
+import re
+def run(d):
+    bad=[];css=set();fonts=set();n=0
+    for f in sorted(d.rglob('*.html')):
+        p=str(f.relative_to(d));x=f.read_text()
+        if p=='index.html' or p.startswith('src/'): continue
+        n+=1
+        def no(ok,why):
+            if not ok: bad.append(f'{p}: {why}')
+        c=re.findall(r'<link href="(/[^"]+\.css[^"]*)"',x);css|=set(c);fonts|=set(re.findall(r'https://fonts\.googleapis\.com/css2[^"]*',x))
+        no(len(c)==1 and c[0].startswith('/juyeok/assets/site.css?v='),'공통 스타일 파일 하나만 써야 한다')
+        no('<style' not in x,'쪽 안에 스타일을 따로 두면 안 된다');no(not re.search(r'<[^>]+ style="',x),'태그에 스타일을 따로 두면 안 된다')
+        no(len(re.findall(r'<h1',x))==1,'큰 제목은 하나')
+        def order(*k):
+            i=-1
+            for a in k:
+                j=x.find(a,i+1);no(j>i,f'차례가 다르거나 빠짐: {a}');i=max(i,j)
+        if p=='404.html': continue
+        if p.count('/')==1: order('<div class="wn">','<h1>','window.webp','<p class="lead">','<h2>','<nav class="idx"','<details class="vid"','<footer>')
+        else:
+            order('<header class="top">','>보기 설정<','<article','<h1','<nav class="pn"','<footer>')
+            if '<iframe' in x: order('<h1','class="look"','<p class="v"><a href="#v">','<details class="fold vid" id="v"','<iframe','<nav class="pn"')
+            if not p.startswith('juyeok/'): order('<article class="pg ab"><h1>','</h1><p class="look">','<h2>','<h2>함께 읽기</h2><div class="qt">','<h2>오해하기 쉬운 곳</h2>','<b>물음.</b>','<h2>확인한 글</h2>','<nav class="pn"')
+        no(x.count('<iframe')<=1,'영상은 한 쪽에 하나')
+    if len(css)!=1 or len(fonts)!=1: bad.append(f'스타일이나 글꼴 주소가 쪽마다 다름: {css} {fonts}')
+    if bad: raise SystemExit('페이지 규칙에 어긋난 곳\n'+'\n'.join(bad))
+    print(f'페이지 규칙 통과, {n}쪽')
