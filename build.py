@@ -23,9 +23,8 @@ s=s.replace('https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG','/zarathustra/')
 s=s.replace('창가 그림도 AI로 그렸습니다. 첫 화면 시안입니다. 영상은 아직 올리지 않아 제목만 보입니다.','창가 그림도 AI로 그렸습니다. 영상은 아직 올리지 않아 제목만 보입니다.')
 if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
-# 첫 화면에는 가장 새 듣기 영상 하나만 둔다. 낱편 목록은 책 쪽에 있다
+# 이어 듣기 영상은 책 쪽에만 둔다. 첫 화면에는 영상 창을 넣지 않는다
 LISTEN='<figure class="film wide"><iframe src="https://www.youtube-nocookie.com/embed/-5qPYlWQ0hc?rel=0&amp;playsinline=1" title="차라투스트라 다섯 장면 이어 듣기" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>차라투스트라 다섯 장면 이어 듣기, 7분 20초</figcaption></figure>'
-s=s.replace('@@LISTEN',LISTEN)
 s=s.replace('https://juyeok.cooktalk.blog','/juyeok/')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라
