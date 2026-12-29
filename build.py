@@ -27,6 +27,17 @@ if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
 # 이어 듣기 영상은 책 쪽에 접어 둔다. 첫 화면에는 영상 창을 넣지 않는다
 LISTEN='<figure class="film wide"><iframe src="https://www.youtube-nocookie.com/embed/-5qPYlWQ0hc?rel=0&amp;playsinline=1" title="차라투스트라 다섯 장면 이어 듣기" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>차라투스트라 다섯 장면 이어 듣기, 7분 20초</figcaption></figure>'
+# 책장: src/책장.txt에 한 줄을 더하면 표지가 꽂힌다. 여섯 권부터 분야 단추가 저절로 생긴다
+R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().splitlines() if l.strip() and l[0]!='#']
+def cover(r):
+    pre,b,w,g,st,c,k,u,say=map(e,r);t=f'<a class="cov" href="{u}"' if u else '<div class="cov"'
+    return t+f' data-g="{g}"><span class="c" style="background:{c}"><b><small>{pre}</small> {b}</b><em>{w}</em><img src="/shelf/{k}.webp" alt="" loading="lazy"></span><span class="st">{st}</span><span class="say1">{say}</span>'+('</a>' if u else '</div>')
+sh=f'<div class="shelf{" few" if len(R)<4 else ""}" style="--n:{len(R)}">\n'+'\n'.join(map(cover,R))+'\n</div>'
+if len(R)>5:
+    G=['']+list(dict.fromkeys(r[3] for r in R))
+    sh='<div class="chips" role="group" aria-label="분야 고르기">'+''.join(f'<button data-k="{g}" aria-pressed="{str(not g).lower()}">{g or "모두"} {sum(g in r[3] for r in R)}</button>' for g in G)+'</div>'+sh+"<script>{const q=s=>document.querySelectorAll(s);q('.chips button').forEach(b=>b.onclick=()=>{q('.chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('.cov').forEach(c=>c.hidden=!c.dataset.g.includes(b.dataset.k))})}</script>"
+assert '<!--책장-->' in s
+s=s.replace('<!--책장-->',sh)
 s=s.replace('https://juyeok.cooktalk.blog','/juyeok/')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라: 주역 쪽과 같은 스타일 파일(juyeok/assets/site.css), 같은 틀을 쓴다. 따로 스타일을 두지 않는다

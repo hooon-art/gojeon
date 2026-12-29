@@ -18,8 +18,14 @@ header{position:relative}header .in{position:relative;z-index:1}.art{overflow:cl
 .art a{position:absolute;border-radius:6px;transition:background .2s}.art a:hover{background:#fff3}
 section{padding-block:clamp(40px,6vw,72px)}section.t{background:var(--tint)}
 h2{font-size:clamp(27px,4.6vw,36px);line-height:1.3;margin:0 0 22px}h3{font-size:25px;line-height:1.35;margin:0}
-.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 9em;gap:6px 32px;align-items:center;padding:22px 0;border-top:1px solid var(--ln)}
-.bk p{margin:0}.bk span{color:var(--mut);font-size:15px}.go{min-height:44px;display:inline-flex;align-items:center;color:var(--co);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.chips button{font:600 16px/1.2 "IBM Plex Sans KR",sans-serif;min-height:46px;padding:4px 14px;border-radius:8px;border:1px solid var(--ln);background:none;color:inherit;cursor:pointer}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:28px 20px}.cov{display:block;text-decoration:none}.cov[hidden]{display:none}
+.c{display:flex;flex-direction:column;aspect-ratio:3/4.3;border-radius:3px 8px 8px 3px;overflow:hidden;color:#fff;box-shadow:inset 7px 0 0 #0003,0 6px 14px #33251a40;transition:transform .2s}a:hover>.c{transform:translateY(-4px)}
+.c b{font:700 clamp(21px,2.1vw,25px)/1.25 "Gowun Batang",Batang,serif;padding:16px 10px 0 18px}.c small{display:block;font-size:16px;font-weight:400}.c em{font-style:normal;font-size:14px;line-height:1.4;padding:4px 10px 10px 18px}.c img{margin-top:auto;width:100%;height:50%;object-fit:cover;object-position:50% 70%;display:block}
+.st{display:block;padding:8px 2px 0;line-height:1.4;font-size:16px;color:var(--mut)}a .st{color:var(--co);font-weight:600}.say1{display:none}
+@media(min-width:800px){.shelf{grid-template-columns:repeat(5,1fr)}.few{grid-template-columns:repeat(var(--n),1fr);gap:40px}}
+@media(min-width:1040px){.few .cov{display:grid;grid-template-columns:minmax(150px,1fr) 1fr;gap:0 20px;grid-template-rows:auto 1fr}.few .c{grid-row:1/3}.few .st{padding:0}.few .say1{display:block;font-size:16px;line-height:1.7;margin-top:6px}.few .c b{font-size:21px}}
+.go{min-height:44px;display:inline-flex;align-items:center;color:var(--co);font-weight:600;white-space:nowrap}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
 dl{margin:0}dt{color:var(--co);font-weight:600;margin-top:20px}dt:first-child{margin-top:0}dd{margin:0}
 .say{font-size:clamp(23px,4vw,30px);line-height:1.5;font-weight:700;margin:0}
@@ -27,7 +33,7 @@ ol{list-style:none;margin:0;padding:0}ol li{display:flex;justify-content:space-b
 .ab p{margin:0 0 16px;max-width:38em}footer{border-top:1px solid var(--ln);padding-block:22px 48px;font-size:15px;color:var(--mut)}
 @media(min-width:521px){.art>div{width:130%;margin-left:-30%}}
 @media(min-width:800px){.top{overflow:clip}.art>div{width:100%;margin:0}.art img{mask-image:none}header .in{position:absolute;inset:0 auto 0 0;width:43%;max-width:none;margin:0;padding-left:max(4vw,20px);padding-right:0;pointer-events:none}header .in *{pointer-events:auto}h1{margin-top:5vw;font-size:clamp(46px,6vw,96px)}.slo{font-size:clamp(19px,2.1vw,34px);max-width:14em}.sub{font-size:clamp(16px,1.25vw,20px);max-width:17em;text-wrap:balance;line-height:1.65}}
-@media(max-width:700px){.bk,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.art a{transition:none}}
 </style></head><body>
 <div class="top"><header><div class="in"><nav aria-label="차례"><a href="#books">책장</a><a href="#how">읽는 법</a><a href="#video">영상</a><a href="#about">안내</a></nav>
@@ -37,9 +43,7 @@ ol{list-style:none;margin:0;padding:0}ol li{display:flex;justify-content:space-b
 <a href="https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG" aria-label="나를 넘어서는 차라투스트라 펴기" style="left:78%;top:81.5%;width:18.5%;height:7.5%"></a></div></div></header></div>
 <main>
 <section id="books"><div class="in"><h2>어디쯤에서 덮으셨나요?</h2>
-<div class="bk"><div><h3>때를 읽는 주역</h3><span>동아시아의 오래된 책</span></div><p>줄 여섯 개와 짧은 한문만 나옵니다. 점치는 책인지 생각하는 책인지부터 헷갈립니다.</p><a class="go" href="https://juyeok.cooktalk.blog">64괘 읽기</a></div>
-<div class="bk"><div><h3>나를 넘어서는 차라투스트라</h3><span>니체, 차라투스트라는 이렇게 말했다</span></div><p>첫 장면부터 주인공이 해에게 말을 겁니다. 누구인지, 왜 산에서 내려오는지 설명이 거의 없습니다.</p><a class="go" href="https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG">다섯 편 읽기</a></div>
-<div class="bk"><div><h3>당연함을 묻는 의산문답</h3><span>홍대용</span></div><p>오래 공부한 선비가 산에서 이상한 노인을 만납니다. 노인은 묻고, 선비가 안다고 믿던 것이 하나씩 흔들립니다.</p><span>준비하고 있습니다</span></div>
+<!--책장-->
 </div></section>
 <section id="how" class="t"><div class="in"><h2>글 한 편은 이렇게 흘러갑니다</h2><div class="two">
 <div><p style="margin:0 0 8px;color:var(--mut)">차라투스트라, 마지막 인간</p><p class="say">불편한 것을 다 없애고 나니 바라는 것도 없어진 사람.</p></div>
