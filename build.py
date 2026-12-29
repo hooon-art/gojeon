@@ -117,9 +117,14 @@ for f in (d/'juyeok').rglob('*.html'):
         x=once('<!--vids-->',lambda m:m[0]+'<!--film--><details class="vid"><summary>읽기 힘든 날에는 영상으로 듣기</summary><ul class="ls">'+''.join(f'<li><a href="/juyeok/{p}/#v">{e(t)}<span>{n}</span></a></li>' for p,i,t,n in J if i)+'</ul></details><!--/film-->',x)
     if 'apple-touch-icon' not in x: x=x.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">',ICON,1)
     f.write_text(x)
+# 댓글: 글이 있는 모든 쪽 끝에 같은 틀로 넣는다. 받는 곳 주소가 비어 있으면 어디에도 넣지 않는다(끄는 법)
+C=d/'src/댓글';CU=(C/'주소.txt').read_text().strip();CJ=(C/'댓글.js').read_text();NO={x.strip() for x in (C/'빼는쪽.txt').read_text().splitlines()}
+put('comments.js',CJ);CM=(C/'틀.html').read_text().strip().replace('{주소}',CU).replace('{판}',hashlib.md5(CJ.encode()).hexdigest()[:8])
 for f in d.rglob('*.html'):
     if 'src' in f.relative_to(d).parts: continue
     x=re.sub(r'<!--site-->.*?<!--/site-->','',f.read_text(),flags=re.S);assert x.count('</footer>')==1,f
+    x=re.sub(r'<!--cm-->.*?<!--/cm-->','',x,flags=re.S)
+    if CU and '</article>' in x and '<nav class="pn"' in x and f.name=='index.html' and str(f.parent.relative_to(d)) not in NO: x=x.replace('</article>',CM+'</article>',1)
     f.write_text(x.replace('</footer>',SITE+'</footer>'))
 put('site.webmanifest','{"name":"읽다 만 고전","short_name":"읽다 만 고전","lang":"ko","start_url":"/","display":"browser","background_color":"#fbf6ea","theme_color":"#fbf6ea","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
 put('CNAME','gojeon.cooktalk.blog\n');put('.nojekyll','');put('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n')
