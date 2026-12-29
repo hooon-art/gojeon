@@ -24,6 +24,7 @@ s=s.replace('창가 그림도 AI로 그렸습니다. 첫 화면 시안입니다.
 if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
     for k,(i,t,n) in V.items(): assert f'<li>{t}<span>' in s,t;s=s.replace(f'<li>{t}<span>',f'<li><a href="/zarathustra/{k}/">{t}</a><span>')
+s=s.replace('https://juyeok.cooktalk.blog','/juyeok/')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라
 T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T,re.S)[1];svg=re.search(r'<svg.*?</svg>',T,re.S)[0]
@@ -54,5 +55,5 @@ for i,(t,w,h,o,say) in enumerate(P):
 f'<div class="bar"><div><a class="home" href="/">읽다 만 고전</a><a class="home" href="/zarathustra/">나를 넘어서는 차라투스트라</a></div></div>\n<main><article><p class="wh">{e(w)}</p><h1>{e(t)}</h1>\n{film(slug[i])}{h}<details><summary>니체의 독일어 한 문장</summary>{o}</details>{nx}</article>\n<nav class="rest" aria-label="다른 글"><p>다섯 편</p><ol>{items(i)}</ol></nav>{foot}</main>'))
 put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><h1>없는 쪽입니다</h1><p>주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><a class="nx" href="/">첫 화면으로 가기</a></main>'))
 put('CNAME','gojeon.cooktalk.blog\n');put('.nojekyll','');put('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n')
-put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/','/zarathustra/']+[f'/zarathustra/{x}/' for x in slug])+'</urlset>\n')
+put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/','/zarathustra/']+[f'/zarathustra/{x}/' for x in slug]+['/'+str(f.parent.relative_to(d))+'/' for f in sorted((d/'juyeok').rglob('index.html'))])+'</urlset>\n')
 put('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#9c4222"/><path d="M16 10c-3-2.4-6.400-2.600-10-2v15c3.600-.6 7-.4 10 2 3-2.400 6.400-2.600 10-2V8c-3.600-.6-7-.4-10 2Z" fill="#fbf6ea"/><path d="M16 10v15" stroke="#9c4222" stroke-width="1.600"/></svg>\n')
