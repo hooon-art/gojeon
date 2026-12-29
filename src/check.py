@@ -1,7 +1,7 @@
 """페이지 규칙 검사. build.py가 끝에 부른다. 어긋난 쪽이 있으면 멈추고 알려 준다. 규칙은 README의 '페이지 규칙'"""
 import re
 def run(d):
-    bad=[];css=set();fonts=set();n=0
+    cu=(d/'src/댓글/주소.txt').read_text().strip();bad=[];css=set();fonts=set();n=0
     for f in sorted(d.rglob('*.html')):
         p=str(f.relative_to(d));x=f.read_text()
         if p=='index.html' or p.startswith('src/'): continue
@@ -23,6 +23,8 @@ def run(d):
             order('<header class="top">','>보기 설정<','<article','<h1','<nav class="pn"','<footer>')
             if 'class="play"' in x: order('<h1','class="look"','<p class="v"><a href="#v">','<details class="fold vid" id="v"','class="play"','<nav class="pn"')
             if not p.startswith('juyeok/'): order('<article class="pg ab"><h1>','</h1><p class="look">','<h2>','<h2>함께 읽기</h2><div class="qt">','<h2>오해하기 쉬운 곳</h2>','<b>물음.</b>','<h2>확인한 글</h2>','<nav class="pn"')
+        no(x.count('<!--cm-->')==(1 if cu and p.count('/')>1 and p!='juyeok/guide/fixes/index.html' else 0),'댓글 자리가 없거나 잘못 들어갔다')
+        if '<!--cm-->' in x: order('<nav class="pn"','<!--cm-->','</article>','<footer>')
         no('<iframe' not in x,'영상 창을 바로 넣지 않는다');no(x.count('class="play"')<=1,'영상은 한 쪽에 하나')
     if len(css)!=1 or len(fonts)!=1: bad.append(f'스타일이나 글꼴 주소가 쪽마다 다름: {css} {fonts}')
     if bad: raise SystemExit('페이지 규칙에 어긋난 곳\n'+'\n'.join(bad))

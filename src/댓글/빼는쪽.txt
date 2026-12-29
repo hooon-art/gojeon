@@ -1,0 +1,4 @@
+# 댓글을 넣지 않는 쪽. 글이 있는 나머지 쪽에는 저절로 들어간다
+about
+privacy
+juyeok/guide/fixes
