@@ -23,7 +23,9 @@ s=s.replace('https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG','/zarathustra/')
 s=s.replace('창가 그림도 AI로 그렸습니다. 첫 화면 시안입니다. 영상은 아직 올리지 않아 제목만 보입니다.','창가 그림도 AI로 그렸습니다. 영상은 아직 올리지 않아 제목만 보입니다.')
 if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
-    for k,(i,t,n) in V.items(): assert f'<li>{t}<span>' in s,t;s=s.replace(f'<li>{t}<span>',f'<li><a href="/zarathustra/{k}/">{t}</a><span>')
+# 첫 화면에는 가장 새 듣기 영상 하나만 둔다. 낱편 목록은 책 쪽에 있다
+LISTEN='<figure class="film wide"><iframe src="https://www.youtube-nocookie.com/embed/-5qPYlWQ0hc?rel=0&amp;playsinline=1" title="차라투스트라 다섯 장면 이어 듣기" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>차라투스트라 다섯 장면 이어 듣기, 7분 20초</figcaption></figure>'
+s=s.replace('@@LISTEN',LISTEN)
 s=s.replace('https://juyeok.cooktalk.blog','/juyeok/')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라
@@ -31,7 +33,7 @@ T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T
 font=re.search(r'<link href="https://fonts[^>]*>',T)[0]
 css+='''.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-size:16px}
 footer p{margin:0 0 8px}.bar{background:var(--wall);color:#33251a}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
-article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}.film{margin:0 0 28px}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film figcaption{margin-top:8px;max-width:320px;font-size:15px;color:var(--mut)}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
+article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}.film{margin:0 0 28px}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film.wide iframe{width:100%;aspect-ratio:16/9}.film.wide figcaption{max-width:none}#video h2{font:700 25px/1.4 "Gowun Batang",Batang,serif;margin:0 0 8px}#video p{margin:0 0 18px}li a span{margin-left:auto;padding-left:16px;color:var(--mut);font-size:15px;font-weight:400;white-space:nowrap}.film figcaption{margin-top:8px;max-width:320px;font-size:15px;color:var(--mut)}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
 foot='<footer><p>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 이 이름을 빌려 자기 생각을 들려줄 주인공을 만들었습니다.</p><p>이곳의 글은 독일어 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.</p></footer>'
 slug=['down','beyond','rope','last-man','three-changes'];P=[]
 for b in (d/'src/zarathustra.txt').read_text().split('# ')[1:]:
@@ -46,9 +48,9 @@ for b in (d/'src/zarathustra.txt').read_text().split('# ')[1:]:
     P.append((t,w,h,o,say))
 assert len(P)==len(slug)
 def page(h,body): return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">{h}\n{font}\n<style>{css}</style></head><body>\n{body}\n</body></html>\n'
-def items(cur=-1): return ''.join(f'<li><a href="/zarathustra/{slug[i]}/"{" aria-current=page" if i==cur else ""}>{e(p[0])}</a></li>' for i,p in enumerate(P))
+def items(cur=-1,sec=0): return ''.join(f'<li><a href="/zarathustra/{slug[i]}/"{" aria-current=page" if i==cur else ""}>{e(p[0])}{f"<span>영상 {V[slug[i]][2]}</span>" if sec else ""}</a></li>' for i,p in enumerate(P))
 put('zarathustra/index.html',page(head('나를 넘어서는 차라투스트라, 니체 쉽게 읽기','니체의 『차라투스트라는 이렇게 말했다』 앞부분을 왜 막히는지부터 짚어 쉬운 우리말로 푼 글 다섯 편.','/zarathustra/'),
-f'<header><div><a class="home" href="/">읽다 만 고전</a><h1>나를 넘어서는<br>차라투스트라</h1><p>읽다가 덮은 자리를 다섯 편으로 풀었습니다.</p></div>{art}</header>\n<main><nav aria-label="글 목록"><ol>{items()}</ol></nav>{foot}</main>'))
+f'<header><div><a class="home" href="/">읽다 만 고전</a><h1>나를 넘어서는<br>차라투스트라</h1><p>읽다가 덮은 자리를 다섯 편으로 풀었습니다.</p></div>{art}</header>\n<main><nav aria-label="글 목록"><ol>{items(-1,1)}</ol></nav><section id="video"><h2>영상으로 듣기</h2><p>위의 글마다 맨 위에 짧은 영상이 있습니다. 다섯 장면을 이어 들으시려면 아래 영상을 틀어 두세요.</p>{LISTEN}</section>{foot}</main>'))
 for i,(t,w,h,o,say) in enumerate(P):
     nx=f'<a class="nx" href="/zarathustra/{slug[i+1]}/">다음 글: {e(P[i+1][0])}</a>' if i+1<len(P) else ''
     put(f'zarathustra/{slug[i]}/index.html',page(head(f'{t}, 차라투스트라 쉽게 읽기',f'{say} 니체의 차라투스트라 {w}을 쉬운 우리말로 풀었습니다.' if w[-1] in '글' else f'{say} 니체의 차라투스트라 {w}장을 쉬운 우리말로 풀었습니다.' if w[-1].isdigit() else f'{say} 니체의 차라투스트라 가운데 {w}를 쉬운 우리말로 풀었습니다.',f'/zarathustra/{slug[i]}/'),
