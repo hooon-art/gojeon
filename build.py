@@ -57,9 +57,18 @@ for i,(t,w,h,o,say) in enumerate(P):
     put(f'zarathustra/{slug[i]}/index.html',page(head(f'{t}, 차라투스트라 쉽게 읽기',f'{say} 니체의 차라투스트라 {w}을 쉬운 우리말로 풀었습니다.' if w[-1] in '글' else f'{say} 니체의 차라투스트라 {w}장을 쉬운 우리말로 풀었습니다.' if w[-1].isdigit() else f'{say} 니체의 차라투스트라 가운데 {w}를 쉬운 우리말로 풀었습니다.',f'/zarathustra/{slug[i]}/'),
 f'<div class="bar"><div><a class="home" href="/">읽다 만 고전</a><a class="home" href="/zarathustra/">나를 넘어서는 차라투스트라</a></div></div>\n<main><article><p class="wh">{e(w)}</p><h1>{e(t)}</h1>\n{film(slug[i])}{h}<details><summary>니체의 독일어 한 문장</summary>{o}</details>{nx}</article>\n<nav class="rest" aria-label="다른 글"><p>다섯 편</p><ol>{items(i)}</ol></nav>{foot}</main>'))
 put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><h1>없는 쪽입니다</h1><p>주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><a class="nx" href="/">첫 화면으로 가기</a></main>'))
+# 주역 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 괘 글의 첫 소개 아래에 붙이고, 주역 첫 쪽에는 제목과 링크만 둔다
+J=[[x.strip() for x in l.split('|')] for l in (d/'src/juyeok-videos.txt').read_text().splitlines() if l.strip()]
+JC='<style>.film{margin:24px 0}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film figcaption{margin-top:8px;font-size:15px;line-height:1.6;opacity:.85}</style>'
 for f in (d/'juyeok').rglob('*.html'):
-    x=f.read_text()
-    if 'apple-touch-icon' not in x: f.write_text(x.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">',ICON,1))
+    x=re.sub(r'<!--film-->.*?<!--/film-->','',f.read_text(),flags=re.S);k=str(f.parent.relative_to(d/'juyeok'))
+    for p,i,t,n in J:
+        if p==k and i:
+            x,c=re.subn(r'(<p class="look">.*?</p>)',lambda m:m[1]+'<!--film-->'+JC+f'<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/{i}?rel=0&amp;playsinline=1" title="{e(t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다.</figcaption></figure><!--/film-->',x,count=1,flags=re.S);assert c==1,p
+    if k=='.' and all(r[1] for r in J):
+        x,c=re.subn(r'<section id="all">',lambda m:'<!--film--><section class="how"><h2>영상으로 듣기</h2><p class="sub1">제목을 누르면 영상이 있는 글로 갑니다. 읽기 힘든 날에는 들어 보세요.</p>'+''.join(f'<a class="bk" href="/juyeok/{p}/"><b>{e(t)}</b><span>{n}</span></a>' for p,i,t,n in J)+'</section><!--/film-->'+m[0],x,count=1);assert c==1
+    if 'apple-touch-icon' not in x: x=x.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">',ICON,1)
+    f.write_text(x)
 put('site.webmanifest','{"name":"읽다 만 고전","short_name":"읽다 만 고전","lang":"ko","start_url":"/","display":"browser","background_color":"#fbf6ea","theme_color":"#fbf6ea","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
 put('CNAME','gojeon.cooktalk.blog\n');put('.nojekyll','');put('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n')
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/','/zarathustra/']+[f'/zarathustra/{x}/' for x in slug]+['/'+str(f.parent.relative_to(d))+'/' for f in sorted((d/'juyeok').rglob('index.html'))])+'</urlset>\n')
