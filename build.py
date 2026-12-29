@@ -32,7 +32,7 @@ R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().s
 def cover(r):
     pre,b,w,g,st,c,k,u,say=map(e,r);t=f'<a class="cov" href="{u}"' if u else '<div class="cov"'
     return t+f' data-g="{g}"><span class="c" style="background:{c}"><b><small>{pre}</small> {b}</b><em>{w}</em><img src="/shelf/{k}.webp" alt="" loading="lazy"></span><span class="st">{st}</span><span class="say1">{say}</span>'+('</a>' if u else '</div>')
-sh=f'<div class="shelf{" few" if len(R)<4 else ""}" style="--n:{len(R)}">\n'+'\n'.join(map(cover,R))+'\n</div>'
+sh=f'<div class="shelf{" few" if len(R)<4 else ""}" style="--n:{len(R)};--c:{min(5,max(4,len(R)))}">\n'+'\n'.join(map(cover,R))+'\n</div>'
 if len(R)>5:
     G=['']+list(dict.fromkeys(r[3] for r in R))
     sh='<div class="chips" role="group" aria-label="분야 고르기">'+''.join(f'<button data-k="{g}" aria-pressed="{str(not g).lower()}">{g or "모두"} {sum(g in r[3] for r in R)}</button>' for g in G)+'</div>'+sh+"<script>{const q=s=>document.querySelectorAll(s);q('.chips button').forEach(b=>b.onclick=()=>{q('.chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('.cov').forEach(c=>c.hidden=!c.dataset.g.includes(b.dataset.k))})}</script>"
@@ -76,7 +76,11 @@ def book(k,B):
 BOOKS={'zarathustra':{'제목':'나를 넘어서는|차라투스트라','부제':'읽다가 덮은 자리부터 다시 읽습니다.','말':'de','글 제목':'차라투스트라 쉽게 읽기','쪽 제목':'나를 넘어서는 차라투스트라, 니체 쉽게 읽기',
 '설명':'니체의 『차라투스트라는 이렇게 말했다』 앞부분을 우리말로 빠짐없이 옮기고 쉽게 풀어 읽는 글 다섯 편.','그림':'창가에 앉아 해 뜨는 산을 바라보는 고양이',
 '소개':'니체가 1883년부터 1885년 사이에 네 부로 나누어 낸 책입니다. 산에서 혼자 살던 차라투스트라가 사람들에게 내려와 겪고 말한 일을 이야기로 적었습니다. 여기서는 책의 앞부분부터 우리말로 옮기고 풀어 읽습니다.',
-'이어 듣기':('7분 20초',LISTEN),'끝글':['차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 이 이름을 빌려 자기 생각을 들려줄 주인공을 만들었습니다.','이곳의 글은 독일어 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.']}}
+'이어 듣기':('7분 20초',LISTEN),'끝글':['차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 이 이름을 빌려 자기 생각을 들려줄 주인공을 만들었습니다.','이곳의 글은 독일어 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.']},
+'origin':{'제목':'작은 차이가 쌓이는|종의 기원','부제':'비둘기에서 시작해 풀숲에서 끝납니다.','말':'en','글 제목':'종의 기원 쉽게 읽기','쪽 제목':'작은 차이가 쌓이는 종의 기원, 다윈 쉽게 읽기',
+'설명':'다윈의 『종의 기원』 1859년 초판에서 다섯 대목을 골라 문단째 우리말로 옮기고 쉽게 풀어 읽는 글 다섯 편.','그림':'창가에 앞발을 올리고 풀숲의 비둘기를 바라보는 고양이',
+'소개':'찰스 다윈이 1859년에 낸 책입니다. 모두 열네 장이라 처음부터 끝까지 읽기가 쉽지 않습니다. 여기서는 책의 줄기가 되는 다섯 대목을 골라, 고른 문단은 빼지 않고 우리말로 옮기고 풀어 읽습니다. 다섯 편을 차례로 읽으면 다윈이 생각을 쌓아 간 길이 보입니다.',
+'끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다. 다윈은 뒤의 판에서 여러 곳을 고쳤고, 여기서는 1859년 초판을 옮겼습니다.','이곳의 글은 영어 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.']}}
 URLS=[u for k,B in BOOKS.items() for u in book(k,B)]
 put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main>'))
 # 주역 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 글 위에는 링크만, 영상은 글 끝에 붙이고, 주역 첫 쪽에는 접어 둔 목록만 둔다
