@@ -92,7 +92,17 @@ BOOKS={'zarathustra':{'제목':'나를 넘어서는|차라투스트라','부제'
 '소개':'조선의 학자 홍대용(1731~1783)이 쓴 책입니다. 오래 공부한 선비 허자가 의무려산에서 실옹을 만나 묻고 답합니다. 사람이 만물보다 귀한지, 땅은 네모난지, 세상의 가운데는 어디인지, 당연하게 여기던 것들이 하나씩 물음이 됩니다.',
 '끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.']}}
 URLS=[u for k,B in BOOKS.items() for u in book(k,B)]
-put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main>'))
+# 운영 정보: 모든 쪽 맨 아래에 같은 줄을 넣는다. 고칠 곳은 여기 하나뿐이다. 안내 글은 src/안내/
+# 상호와 등록번호를 받으면 빈칸만 채운다. 비어 있으면 "운영 이름"으로만 나온다. 메일 주소는 첫 화면 안내에만 둔다
+OWN={'상호':'','대표':'이도훈','번호':''}
+def fill(x): return x.replace('{메일}','<a href="/#about">첫 화면에 적어 둔 메일</a>').replace('{운영}',f'{OWN["상호"]}에서 운영합니다. 대표는 {OWN["대표"]}입니다.' if OWN['상호'] else f'운영하는 사람은 {OWN["대표"]}입니다.').replace('{이름}',OWN['상호'] or OWN['대표'])
+WHO=(f'{OWN["상호"]} <i>대표 {OWN["대표"]}</i>' if OWN['상호'] else f'운영 {OWN["대표"]}')+(f' <i>사업자등록번호 {OWN["번호"]}</i>' if OWN['번호'] else '')
+# 개인정보 안내는 누른 자리에 창으로 띄운다. 글은 /privacy/ 한 곳에만 두고 누를 때 가져온다. 못 가져오면 그 쪽으로 간다
+POP='<script>'+(d/'src/pop.js').read_text().strip()+'</script>'
+SITE=f'''<!--site--><div class="site"><nav aria-label="사이트 안내"><a href="/about/">이 사이트에 대하여</a><a href="/privacy/">개인정보 안내</a><a href="https://www.youtube.com/@ildaman_gojeon">유튜브</a></nav><p>{WHO} <i><a href="/#about">문의</a></i></p><p>© 2026 읽다 만 고전</p></div>{POP}<!--/site-->'''
+for k,t,w in (('about','이 사이트에 대하여, 읽다 만 고전','읽다 만 고전을 누가 어떻게 만드는지, 원문을 어디에서 가져왔는지 적었습니다.'),('privacy','개인정보 안내, 읽다 만 고전','읽다 만 고전이 모으지 않는 것과 기기에만 남는 것을 적었습니다.')):
+    put(f'{k}/index.html',page(head(t,w,f'/{k}/'),f'<main><article class="pg ab">{fill((d/f"src/안내/{k}.html").read_text())}<nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>',TOP.replace('<a href="/juyeok/">때를 읽는 주역</a>','<a href="/#books">책장</a>')))
+put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>'))
 # 주역 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 글 위에는 링크만, 영상은 글 끝에 붙이고, 주역 첫 쪽에는 접어 둔 목록만 둔다
 J=[[x.strip() for x in l.split('|')] for l in (d/'src/juyeok-videos.txt').read_text().splitlines() if l.strip()]
 def once(p,r,x):
@@ -108,8 +118,12 @@ for f in (d/'juyeok').rglob('*.html'):
         x=once('<!--vids-->',lambda m:m[0]+'<!--film--><details class="vid"><summary>읽기 힘든 날에는 영상으로 듣기</summary><ul class="ls">'+''.join(f'<li><a href="/juyeok/{p}/#v">{e(t)}<span>{n}</span></a></li>' for p,i,t,n in J if i)+'</ul></details><!--/film-->',x)
     if 'apple-touch-icon' not in x: x=x.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">',ICON,1)
     f.write_text(x)
+for f in d.rglob('*.html'):
+    if 'src' in f.relative_to(d).parts: continue
+    x=re.sub(r'<!--site-->.*?<!--/site-->','',f.read_text(),flags=re.S);assert x.count('</footer>')==1,f
+    f.write_text(x.replace('</footer>',SITE+'</footer>'))
 put('site.webmanifest','{"name":"읽다 만 고전","short_name":"읽다 만 고전","lang":"ko","start_url":"/","display":"browser","background_color":"#fbf6ea","theme_color":"#fbf6ea","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}\n')
 put('CNAME','gojeon.cooktalk.blog\n');put('.nojekyll','');put('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n')
-put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/']+URLS+['/'+str(f.parent.relative_to(d))+'/' for f in sorted((d/'juyeok').rglob('index.html'))])+'</urlset>\n')
+put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/','/about/','/privacy/']+URLS+['/'+str(f.parent.relative_to(d))+'/' for f in sorted((d/'juyeok').rglob('index.html'))])+'</urlset>\n')
 put('favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#9c4222"/><path d="M16 10c-3-2.4-6.400-2.600-10-2v15c3.600-.6 7-.4 10 2 3-2.400 6.400-2.600 10-2V8c-3.600-.6-7-.4-10 2Z" fill="#fbf6ea"/><path d="M16 10v15" stroke="#9c4222" stroke-width="1.600"/></svg>\n')
 import check;check.run(d)

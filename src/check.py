@@ -16,7 +16,8 @@ def run(d):
             i=-1
             for a in k:
                 j=x.find(a,i+1);no(j>i,f'차례가 다르거나 빠짐: {a}');i=max(i,j)
-        if p=='404.html': continue
+        no(x.count('<div class="site">')==1,'맨 아래 운영 정보가 없다')
+        if p in ('404.html','about/index.html','privacy/index.html'): continue
         if p.count('/')==1: order('<div class="wn">','<h1>','window.webp','<p class="lead">','<h2>','<nav class="idx"',*(['<details class="vid"'] if '<details class="vid"' in x else []),'<footer>')  # 영상은 7단계에서 붙으니 없어도 된다
         else:
             order('<header class="top">','>보기 설정<','<article','<h1','<nav class="pn"','<footer>')
