@@ -11,17 +11,26 @@ def head(t,desc,path,kind='article'):
 <meta property="og:image" content="{U}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'''
 def put(p,s): f=d/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s)
 def swap(s,h): return re.sub(r'<title>.*?<meta name="viewport"[^>]*>',lambda m:h,s,count=1,flags=re.S)
+# 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 번호가 비면 제목만 보인다
+V={r[0]:r[1:] for r in ([x.strip() for x in l.split('|')] for l in (d/'src/videos.txt').read_text().splitlines() if l.strip())}
+ready=all(v[0] for v in V.values())
+def film(k):
+    i,t,n=V[k]
+    return f'<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/{i}?rel=0&amp;playsinline=1" title="{e(t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다.</figcaption></figure>\n' if i else ''
 # 첫 화면
 s=(d/'src/home.html').read_text()
 s=s.replace('https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG','/zarathustra/').replace('src="window.webp"','src="/window.webp"')
 s=s.replace('창가 그림도 AI로 그렸습니다. 첫 화면 시안입니다. 영상은 아직 올리지 않아 제목만 보입니다.','창가 그림도 AI로 그렸습니다. 영상은 아직 올리지 않아 제목만 보입니다.')
+if ready:
+    s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
+    for k,(i,t,n) in V.items(): assert f'<li>{t}<span>' in s,t;s=s.replace(f'<li>{t}<span>',f'<li><a href="/zarathustra/{k}/">{t}</a><span>')
 put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website')))
 # 차라투스트라
 T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T,re.S)[1];svg=re.search(r'<svg.*?</svg>',T,re.S)[0]
 font=re.search(r'<link href="https://fonts[^>]*>',T)[0]
 css+='''.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-size:16px}header .home{margin-top:-14px}
 .bar{background:var(--sky);color:light-dark(#2b1230,#fff)}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
-article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
+article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}.film{margin:0 0 28px}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film figcaption{margin-top:8px;max-width:320px;font-size:15px;color:var(--mut)}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
 foot='<footer>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 그 이름을 빌려 자기 생각을 말하는 주인공을 만들었습니다. 독일어 원문을 보고 AI(클로드)가 새로 풀어 썼고, 전문가의 감수는 받지 않았습니다.</footer>'
 slug=['down','beyond','rope','last-man','three-changes'];P=[]
 for b in (d/'src/zarathustra.txt').read_text().split('# ')[1:]:
@@ -42,7 +51,7 @@ f'<header>{svg}<div><a class="home" href="/">읽다 만 고전</a><h1>나를 넘
 for i,(t,w,h,o,say) in enumerate(P):
     nx=f'<a class="nx" href="/zarathustra/{slug[i+1]}/">다음 글: {e(P[i+1][0])}</a>' if i+1<len(P) else ''
     put(f'zarathustra/{slug[i]}/index.html',page(head(f'{t}, 차라투스트라 쉽게 읽기',f'{say} 니체의 차라투스트라 {w}을 쉬운 우리말로 풀었습니다.' if w[-1] in '글' else f'{say} 니체의 차라투스트라 {w}장을 쉬운 우리말로 풀었습니다.' if w[-1].isdigit() else f'{say} 니체의 차라투스트라 가운데 {w}를 쉬운 우리말로 풀었습니다.',f'/zarathustra/{slug[i]}/'),
-f'<div class="bar"><div><a class="home" href="/">읽다 만 고전</a><a class="home" href="/zarathustra/">나를 넘어서는 차라투스트라</a></div></div>\n<main><article><p class="wh">{e(w)}</p><h1>{e(t)}</h1>\n{h}<details><summary>니체의 독일어 한 문장</summary>{o}</details>{nx}</article>\n<nav class="rest" aria-label="다른 글"><p>다섯 편</p><ol>{items(i)}</ol></nav>{foot}</main>'))
+f'<div class="bar"><div><a class="home" href="/">읽다 만 고전</a><a class="home" href="/zarathustra/">나를 넘어서는 차라투스트라</a></div></div>\n<main><article><p class="wh">{e(w)}</p><h1>{e(t)}</h1>\n{film(slug[i])}{h}<details><summary>니체의 독일어 한 문장</summary>{o}</details>{nx}</article>\n<nav class="rest" aria-label="다른 글"><p>다섯 편</p><ol>{items(i)}</ol></nav>{foot}</main>'))
 put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><h1>없는 쪽입니다</h1><p>주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><a class="nx" href="/">첫 화면으로 가기</a></main>'))
 put('CNAME','gojeon.cooktalk.blog\n');put('.nojekyll','');put('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {U}/sitemap.xml\n')
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{U}{p}</loc></url>' for p in ['/','/zarathustra/']+[f'/zarathustra/{x}/' for x in slug])+'</urlset>\n')
