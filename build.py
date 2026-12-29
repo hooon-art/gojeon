@@ -30,9 +30,9 @@ put('index.html',swap(s,head('읽다 만 고전, 어려워서 덮은 책을 쉽�
 T=(d/'src/zarathustra.html').read_text();css=re.search(r'<style>(.*?)</style>',T,re.S)[1];art=re.search(r'<img src="/zarathustra/window.webp"[^>]*>',T)[0]
 font=re.search(r'<link href="https://fonts[^>]*>',T)[0]
 css+='''.home{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-size:16px}
-.bar{background:var(--wall);color:#33251a}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
+footer p{margin:0 0 8px}.bar{background:var(--wall);color:#33251a}.bar div{position:static;max-width:760px;margin:auto;padding:6px 20px;display:flex;flex-wrap:wrap;gap:0 20px}.bar .home{margin:0}
 article h1{font-size:clamp(30px,6vw,40px);max-width:none;margin:0 0 20px}article h2{font:600 16px/1.85 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ac);margin:30px 0 4px}.film{margin:0 0 28px}.film iframe{display:block;width:min(100%,320px);aspect-ratio:9/16;border:0;border-radius:12px;background:#000}.film figcaption{margin-top:8px;max-width:320px;font-size:15px;color:var(--mut)}nav.rest{margin-top:44px}nav.rest ol{margin:0}nav.rest p{margin:0 0 6px;color:var(--mut)}'''
-foot='<footer>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 그 이름을 빌려 자기 생각을 말하는 주인공을 만들었습니다. 독일어 원문은 AI의 도움을 받아 풀어 썼습니다. 전문가 감수 전입니다. 창가 그림도 AI로 그렸습니다.</footer>'
+foot='<footer><p>차라투스트라는 옛 페르시아 예언자의 이름입니다. 니체는 이 이름을 빌려 자기 생각을 들려줄 주인공을 만들었습니다.</p><p>이곳의 글은 독일어 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다. 그림도 AI로 그렸습니다.</p></footer>'
 slug=['down','beyond','rope','last-man','three-changes'];P=[]
 for b in (d/'src/zarathustra.txt').read_text().split('# ')[1:]:
     L=[x for x in b.strip().split('\n') if x];t,w=L[0].split(' | ');h=o=say=''
