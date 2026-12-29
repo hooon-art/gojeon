@@ -20,9 +20,9 @@ def run(d):
         if p.count('/')==1: order('<div class="wn">','<h1>','window.webp','<p class="lead">','<h2>','<nav class="idx"',*(['<details class="vid"'] if '<details class="vid"' in x else []),'<footer>')  # 영상은 7단계에서 붙으니 없어도 된다
         else:
             order('<header class="top">','>보기 설정<','<article','<h1','<nav class="pn"','<footer>')
-            if '<iframe' in x: order('<h1','class="look"','<p class="v"><a href="#v">','<details class="fold vid" id="v"','<iframe','<nav class="pn"')
+            if 'class="play"' in x: order('<h1','class="look"','<p class="v"><a href="#v">','<details class="fold vid" id="v"','class="play"','<nav class="pn"')
             if not p.startswith('juyeok/'): order('<article class="pg ab"><h1>','</h1><p class="look">','<h2>','<h2>함께 읽기</h2><div class="qt">','<h2>오해하기 쉬운 곳</h2>','<b>물음.</b>','<h2>확인한 글</h2>','<nav class="pn"')
-        no(x.count('<iframe')<=1,'영상은 한 쪽에 하나')
+        no('<iframe' not in x,'영상 창을 바로 넣지 않는다');no(x.count('class="play"')<=1,'영상은 한 쪽에 하나')
     if len(css)!=1 or len(fonts)!=1: bad.append(f'스타일이나 글꼴 주소가 쪽마다 다름: {css} {fonts}')
     if bad: raise SystemExit('페이지 규칙에 어긋난 곳\n'+'\n'.join(bad))
     print(f'페이지 규칙 통과, {n}쪽')
