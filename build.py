@@ -38,7 +38,7 @@ R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().s
 def cover(r):
     pre,b,w,g,st,c,k,u,say=map(e,r);t=f'<a class="cov" href="{u}"' if u else '<div class="cov"'
     return t+f' data-g="{g}"><span class="c" style="background:{c}"><b><small>{pre}</small> {b}</b><em>{w}</em><img src="/shelf/{k}.webp" alt="" loading="lazy"></span><span class="st">{st}</span><span class="say1">{say}</span>'+('</a>' if u else '</div>')
-sh=f'<div class="shelf{" few" if len(R)<4 else ""}" style="--n:{len(R)};--c:{min(5,max(4,len(R)))}">\n'+'\n'.join(map(cover,R))+'\n</div>'
+sh=f'<div class="shelf{" few" if len(R)<4 else ""}" style="--n:{len(R)};--c:4">\n'+'\n'.join(map(cover,R))+'\n</div>'
 if len(R)>5:
     G=['']+list(dict.fromkeys(r[3] for r in R))
     sh='<div class="chips" role="group" aria-label="분야 고르기">'+''.join(f'<button data-k="{g}" aria-pressed="{str(not g).lower()}">{g or "모두"} {sum(g in r[3] for r in R)}</button>' for g in G)+'</div>'+sh+"<script>{const q=s=>document.querySelectorAll(s);q('.chips button').forEach(b=>b.onclick=()=>{q('.chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('.cov').forEach(c=>c.hidden=!c.dataset.g.includes(b.dataset.k))})}</script>"
