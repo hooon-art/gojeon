@@ -16,9 +16,15 @@ def swap(s,h): return re.sub(r'<title>.*?<meta name="viewport"[^>]*>',lambda m:h
 # 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 번호가 비면 제목만 보인다
 V={r[0]:r[1:] for r in ([x.strip() for x in l.split('|')] for l in (d/'src/videos.txt').read_text().splitlines() if l.strip())}
 ready=all(v[0] for v in V.values())
+# 영상 자리: 첫 장면 그림을 먼저 보여 주고, 눌렀을 때만 유튜브 창을 부른다. 스크립트가 막히면 유튜브로 간다. 그림은 film/<이름>.webp
+PLAY='<script>document.querySelector(".play").addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+this.dataset.v+"?autoplay=1&rel=0&playsinline=1";f.title=this.dataset.t;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";this.replaceWith(f);f.focus()})</script>'
+def player(k,i,t,n,wide=0):
+    assert (d/f'film/{k}.webp').exists(),f'film/{k}.webp 그림이 없다'
+    u=f'https://www.youtube.com/{"watch?v=" if wide else "shorts/"}{i}';w,h=(1280,720) if wide else (704,1280)
+    return f'<figure class="film{" wide" if wide else ""}"><a class="play" href="{u}" data-v="{i}" data-t="{e(t)}" aria-label="영상 재생: {e(t)}"><img src="/film/{k}.webp" width="{w}" height="{h}" alt="" loading="lazy"><span>영상 재생</span></a><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다. <a href="{u}">유튜브에서 보기</a></figcaption></figure>{PLAY}'
 def film(k):
     i,t,n=V[k]
-    return f'<figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/{i}?rel=0&amp;playsinline=1" title="{e(t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다.</figcaption></figure>\n' if i else ''
+    return player(k,i,t,n)+'\n' if i else ''
 # 첫 화면
 s=(d/'src/home.html').read_text()
 s=s.replace('https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG','/zarathustra/').replace('src="window.webp"','src="/window.webp"')
@@ -26,7 +32,7 @@ s=s.replace('창가 그림도 AI로 그렸습니다. 첫 화면 시안입니다.
 if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
 # 이어 듣기 영상은 책 쪽에 접어 둔다. 첫 화면에는 영상 창을 넣지 않는다
-LISTEN='<figure class="film wide"><iframe src="https://www.youtube-nocookie.com/embed/-5qPYlWQ0hc?rel=0&amp;playsinline=1" title="차라투스트라 다섯 장면 이어 듣기" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>차라투스트라 다섯 장면 이어 듣기, 7분 20초</figcaption></figure>'
+LISTEN=player('listen','-5qPYlWQ0hc','차라투스트라 다섯 장면 이어 듣기','7분 20초',1)
 # 책장: src/책장.txt에 한 줄을 더하면 표지가 꽂힌다. 여섯 권부터 분야 단추가 저절로 생긴다
 R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().splitlines() if l.strip() and l[0]!='#']
 def cover(r):
@@ -97,7 +103,7 @@ for f in (d/'juyeok').rglob('*.html'):
     for p,i,t,n in J:
         if p==k and i:
             x=once(r'<p class="look">.*?</p>',lambda m:m[0]+f'<!--film--><p class="v"><a href="#v">읽기 힘든 날에는 영상으로 듣기, {n}</a></p><!--/film-->',x)
-            x=once(r'<div class="act">|<nav class="pn"',lambda m:f'<!--film--><details class="fold vid" id="v" open><summary>영상으로 듣기, {n}</summary><figure class="film"><iframe src="https://www.youtube-nocookie.com/embed/{i}?rel=0&amp;playsinline=1" title="{e(t)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다.</figcaption></figure></details><!--/film-->'+m[0],x)
+            x=once(r'<div class="act">|<nav class="pn"',lambda m:f'<!--film--><details class="fold vid" id="v" open><summary>영상으로 듣기, {n}</summary>{player(p.split('/')[-1],i,t,n)}</details><!--/film-->'+m[0],x)
     if k=='.' and any(r[1] for r in J):
         x=once('<!--vids-->',lambda m:m[0]+'<!--film--><details class="vid"><summary>읽기 힘든 날에는 영상으로 듣기</summary><ul class="ls">'+''.join(f'<li><a href="/juyeok/{p}/#v">{e(t)}<span>{n}</span></a></li>' for p,i,t,n in J if i)+'</ul></details><!--/film-->',x)
     if 'apple-touch-icon' not in x: x=x.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">',ICON,1)
