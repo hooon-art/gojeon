@@ -57,6 +57,15 @@ SET=re.search(r'<script>\(function\(d\).*?</script>',COIN,re.S)[0]
 FONTS=re.search(r'<link rel="preconnect".*?rel="stylesheet">',COIN,re.S)[0]
 def page(h,body,top=''): return f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">{h}\n{SET}\n{FONTS}\n<link href="{ver("site.css")}" rel="stylesheet"></head><body>\n{top}{body}\n<script src="{ver("site.js")}"></script>\n</body></html>\n'
 # 책: 틀은 이 함수 하나뿐이다. 새 책은 src/<책>/ 에 차례.txt와 글을 넣고 BOOKS에 한 줄을 더한다
+# 본문 줄: '한문: 원문'은 옮긴 글 아래에 나란히, '자료: 파일 | 설명 | 출처 | 출처 주소 | 가로x세로'는 자료 사진과 출처로 넣는다
+# 모색(茅塞)은 처럼 한자를 붙인 짧은 말은 줄 끝에서 갈라지지 않게 묶는다
+def nb(h): return re.sub(r'(?<![^\s>“「『(])[가-힣]{1,6}\([一-龥豈-﫿]{1,6}\)[가-힣]{0,5}',lambda m:f'<span class="nb">{m[0]}</span>',h)
+def line(k,B,x):
+    if x.startswith('한문: '): return f'<p class="hm" lang="{B["말"]}">{e(x[4:])}</p>'
+    if x.startswith('자료: '):
+        f,t,s,u,z=map(e,x[4:].split(' | '));w,h=z.split('x')
+        return f'<figure class="pic{" tall" if int(h)>int(w) else ""}"><img src="/{k}/{f}" alt="{t}" loading="lazy" width="{w}" height="{h}"><figcaption>{nb(t)} <a href="{u}" target="_blank" rel="noopener">{s}</a></figcaption></figure>'
+    return f'<p>{nb(e(x,quote=False))}</p>'
 def book(k,B):
     S=d/'src'/k;P=[]
     for b in (S/'차례.txt').read_text().split('# ')[1:]:
@@ -64,7 +73,7 @@ def book(k,B):
     foot='<footer>'+''.join(f'<p>{x}</p>' for x in B['끝글'])+'</footer>'
     rows=''.join(f'<a class="bk" href="/{k}/{s}/"><div><b>{e(t)}</b><span>{e(q["한마디"])}</span></div><small>{e(w)}</small></a>' for t,w,s,q in P)
     listen=f'<details class="vid" id="video"><summary>읽기 힘든 날에는 영상으로 듣기, {B["이어 듣기"][0]}</summary>{B["이어 듣기"][1]}</details><script>if(location.hash==="#video")document.getElementById("video").open=true</script>' if B.get('이어 듣기') else ''
-    put(f'{k}/index.html',page(head(B['쪽 제목'],B['설명'],f'/{k}/'),f'<main>\n<div class="wn"><div><a class="home" href="/">읽다 만 고전</a><h1>{B["제목"].replace("|","<br>")}</h1><p>{B["부제"]}</p></div><img src="/{k}/window.webp" alt="{B["그림"]}" width="2400" height="1211"></div><p class="lead">{B["소개"]}</p><h2>차례</h2><nav class="idx" aria-label="글 목록">{rows}</nav>{listen}\n</main>{foot}'))
+    put(f'{k}/index.html',page(head(B['쪽 제목'],B['설명'],f'/{k}/'),f'<main>\n<div class="wn"><div><a class="home" href="/">읽다 만 고전</a><h1>{B["제목"].replace("|","<br>")}</h1><p>{B["부제"]}</p></div><img src="/{k}/window.webp" alt="{B["그림"]}" width="2400" height="1211"></div><p class="lead">{nb(B["소개"])}</p><h2>차례</h2><nav class="idx" aria-label="글 목록">{rows}</nav>{listen}\n</main>{foot}'))
     name=B['제목'].replace('|',' ');top=TOP.replace('<a href="/juyeok/">때를 읽는 주역</a>',f'<a href="/{k}/">{name}</a>')
     for i,(t,w,s,q) in enumerate(P):
         o=''
@@ -72,7 +81,7 @@ def book(k,B):
             h,*L=[x for x in b.split('\n') if x];o+=f'<h2>{e(h)}</h2>'
             if h=='확인한 글': o+='<ul>'+''.join('<li>{} <a href="{}" target="_blank" rel="noopener">{}</a></li>'.format(*map(e,x.split(' | '))) for x in L)+'</ul>';continue
             if h=='함께 읽기': o+=f'<div class="qt"><p class="lb">{e(q["인용 자리"])}</p><p class="han" lang="{B["말"]}">{e(q["원문"])}</p><p class="ko">{e(q["옮김"])}</p></div>'
-            o+=''.join(f'<p>{e(x,quote=False)}</p>' for x in L)+'\n'
+            o+=''.join(line(k,B,x) for x in L)+'\n'
             if h=='함께 읽기': o+=f'<h2>오해하기 쉬운 곳</h2><p>{e(q["오해하기 쉬운 곳"])}</p><p><b>물음.</b> {e(q["물음"])}</p>\n'
         up=f'<p class="v"><a href="#v">읽기 힘든 날에는 영상으로 듣기, {V[s][2]}</a></p>' if s in V and V[s][0] else ''
         end=f'<details class="fold vid" id="v" open><summary>영상으로 듣기, {V[s][2]}</summary>{film(s)}</details>' if up else ''
@@ -94,7 +103,11 @@ BOOKS={'zarathustra':{'제목':'나를 넘어서는|차라투스트라','부제'
 'yeolha':{'제목':'다른 세상에 눈뜨는|열하일기','부제':'좁은 데서 넓은 데로 나갑니다.','말':'zh-Hant','글 제목':'열하일기 쉽게 읽기','쪽 제목':'다른 세상에 눈뜨는 열하일기, 박지원 쉽게 읽기',
 '설명':'박지원의 『열하일기』에서 다섯 대목을 골라 우리말로 옮기고 쉽게 풀어 읽는 글 다섯 편.','그림':'여름 한옥 마루에서 낮잠 자는 고양이',
 '소개':'조선의 선비 박지원(1737~1805)이 1780년 청나라에 다녀와 쓴 여행기입니다. 압록강을 건너 북경으로, 다시 황제의 여름 별장이 있는 열하까지 갑니다. 모두 스물여섯 권이라 어디서부터 읽을지 막막합니다. 여기서는 길을 따라가며 다섯 대목을 골라 옮기고 풀어 읽습니다.',
-'끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다.']}}
+'끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다.']},
+'gyeokmong':{'제목':'다시 마음먹는|격몽요결','부제':'미뤄 둔 뜻을 오늘 꺼냅니다.','말':'zh-Hant','글 제목':'격몽요결 쉽게 읽기','쪽 제목':'다시 마음먹는 격몽요결, 율곡 이이 쉽게 읽기',
+'설명':'율곡 이이의 『격몽요결』 서문과 열 장을 한문 원문과 함께 싣고, 우리말로 옮겨 쉽게 풀어 읽는 글 열 편.','그림':'눈 내린 겨울, 한옥 마루의 고양이',
+'소개':'조선의 학자 율곡 이이(1536~1584)가 1577년 섣달에 처음 배우는 사람을 위해 쓴 책입니다. 격몽(擊蒙)은 어둠을 깨뜨려 깨우친다는 말이고, 요결(要訣)은 꼭 필요한 비결이라는 말입니다. 뜻을 세우는 첫 장에서 세상에 나아가는 마지막 장까지 모두 열 장입니다. 한 편에 한 장씩, 우리말로 옮기고 한문 원문을 나란히 실었습니다.',
+'끝글':['소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다.']}}
 URLS=[u for k,B in BOOKS.items() for u in book(k,B)]
 # 운영 정보: 모든 쪽 맨 아래에 같은 줄을 넣는다. 고칠 곳은 여기 하나뿐이다. 안내 글은 src/안내/
 # 상호는 일부러 비워 둔다(이름과 번호만 적기로 함). 채우면 상호와 대표로 나온다. 메일 주소는 첫 화면 안내에만 둔다
