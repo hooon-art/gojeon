@@ -23,9 +23,9 @@ https://gojeon.cooktalk.blog
 |---|---|---|
 | 큰 제목 | 고운바탕 굵게 | 36~50px / 1.2 |
 | 소제목 | 고운바탕 굵게 | 25px / 1.4 |
-| 본문, 해설 | IBM Plex Sans KR | 17px / 1.85, 문단 사이 14px |
+| 본문, 해설 | IBM Plex Sans KR | 19px / 1.85, 문단 사이 14px (2026-12-30에 17px에서 키움) |
 | 옛 글의 원문 | Noto Serif KR | 22px / 1.65, 위아래 가는 줄 |
-| 작은 안내 | IBM Plex Sans KR | 14~16px |
+| 작은 안내 | IBM Plex Sans KR | 14~17px |
 
 글 너비는 720px, 양옆 여백 20px. 색은 그림 규칙의 색을 쓴다.
 
