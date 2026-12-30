@@ -16,12 +16,13 @@ def swap(s,h): return re.sub(r'<title>.*?<meta name="viewport"[^>]*>',lambda m:h
 # 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 번호가 비면 제목만 보인다
 V={r[0]:r[1:] for r in ([x.strip() for x in l.split('|')] for l in (d/'src/videos.txt').read_text().splitlines() if l.strip())}
 ready=all(v[0] for v in V.values())
+# 글의 첫 장면 그림은 #v로 바로 와도 늦지 않게 처음부터 받되 글과 글꼴보다 뒤로 미룬다. 접어 둔 이어 듣기만 펼 때 받는다
 # 영상 자리: 첫 장면 그림을 먼저 보여 주고, 눌렀을 때만 유튜브 창을 부른다. 스크립트가 막히면 유튜브로 간다. 그림은 film/<이름>.webp
 PLAY='<script>document.querySelector(".play").addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+this.dataset.v+"?autoplay=1&rel=0&playsinline=1";f.title=this.dataset.t;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";this.replaceWith(f);f.focus()})</script>'
 def player(k,i,t,n,wide=0):
     assert (d/f'film/{k}.webp').exists(),f'film/{k}.webp 그림이 없다'
     u=f'https://www.youtube.com/{"watch?v=" if wide else "shorts/"}{i}';w,h=(1280,720) if wide else (704,1280)
-    return f'<figure class="film{" wide" if wide else ""}"><a class="play" href="{u}" data-v="{i}" data-t="{e(t)}" aria-label="영상 재생: {e(t)}"><img src="/film/{k}.webp" width="{w}" height="{h}" alt="" loading="lazy"><span>영상 재생</span></a><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다. <a href="{u}">유튜브에서 보기</a></figcaption></figure>{PLAY}'
+    return f'<figure class="film{" wide" if wide else ""}"><a class="play" href="{u}" data-v="{i}" data-t="{e(t)}" aria-label="영상 재생: {e(t)}"><img src="/film/{k}.webp" width="{w}" height="{h}" alt=""{" loading=lazy" if wide else " fetchpriority=low"}><span>영상 재생</span></a><figcaption>{e(t)}, {n}. 그림과 목소리는 AI로 만들었습니다. <a href="{u}">유튜브에서 보기</a></figcaption></figure>{PLAY}'
 def film(k):
     i,t,n=V[k]
     return player(k,i,t,n)+'\n' if i else ''
@@ -90,7 +91,7 @@ BOOKS={'zarathustra':{'제목':'나를 넘어서는|차라투스트라','부제'
 '설명':'홍대용의 『의산문답』에서 다섯 대목을 골라 우리말로 옮기고 쉽게 풀어 읽는 글 다섯 편.','그림':'창가에 엎드려 단풍 든 산길의 돌문을 바라보는 고양이',
 '소개':'조선의 학자 홍대용(1731~1783)이 쓴 책입니다. 오래 공부한 선비 허자가 의무려산에서 실옹을 만나 묻고 답합니다. 사람이 만물보다 귀한지, 땅은 네모난지, 세상의 가운데는 어디인지, 당연하게 여기던 것들이 하나씩 물음이 됩니다.',
 '끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다.']},
-'yeolha':{'제목':'다른 세상에 눈뜨다,|길 위의 열하일기','부제':'좁은 데서 넓은 데로 나갑니다.','말':'zh-Hant','글 제목':'열하일기 쉽게 읽기','쪽 제목':'다른 세상에 눈뜨다, 길 위의 열하일기, 박지원 쉽게 읽기',
+'yeolha':{'제목':'다른 세상에 눈뜨는|열하일기','부제':'좁은 데서 넓은 데로 나갑니다.','말':'zh-Hant','글 제목':'열하일기 쉽게 읽기','쪽 제목':'다른 세상에 눈뜨는 열하일기, 박지원 쉽게 읽기',
 '설명':'박지원의 『열하일기』에서 다섯 대목을 골라 우리말로 옮기고 쉽게 풀어 읽는 글 다섯 편.','그림':'여름 한옥 마루에서 낮잠 자는 고양이',
 '소개':'조선의 선비 박지원(1737~1805)이 1780년 청나라에 다녀와 쓴 여행기입니다. 압록강을 건너 북경으로, 다시 황제의 여름 별장이 있는 열하까지 갑니다. 모두 스물여섯 권이라 어디서부터 읽을지 막막합니다. 여기서는 길을 따라가며 다섯 대목을 골라 옮기고 풀어 읽습니다.',
 '끝글':['책 전체를 옮긴 것이 아니라 다섯 대목을 골라 옮긴 것입니다. 소제목은 읽기 쉽도록 우리가 붙였습니다.','이곳의 글은 한문 원문을 AI의 도움을 받아 옮기고, 쉬운 우리말로 풀어 쓴 것입니다. 아직 전문가 감수 전입니다.']}}

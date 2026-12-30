@@ -40,4 +40,6 @@ def run(d):
             x=x.replace('‘다르게 읽기’','‘옛 주석이 갈리는 곳’')
             x=x.replace('원문과 번역, 해설, 다르게 읽기, 철학자들의 읽기','본문, 함께 읽기, 옛 주석이 갈리는 곳, 철학자들의 읽기')
             x=x.replace('</body>',M+'</body>')
+        # 첫 쪽 아래 글 목록의 한 줄 설명도 마침표로 끝낸다
+        if f.parent==J:x=re.sub(r'(<b>[^<]*</b><span>[^<]*[^<.?!])(</span></a>)',r'\1.\2',x)
         f.write_text(x)
