@@ -102,7 +102,9 @@ def fill(x): return x.replace('{메일}','<a href="/#about">첫 화면에 적어
 WHO=(f'{OWN["상호"]} <i>대표 {OWN["대표"]}</i>' if OWN['상호'] else f'운영 {OWN["대표"]}')+(f' <i>사업자등록번호 {OWN["번호"]}</i>' if OWN['번호'] else '')
 # 개인정보 안내는 누른 자리에 창으로 띄운다. 글은 /privacy/ 한 곳에만 두고 누를 때 가져온다. 못 가져오면 그 쪽으로 간다
 POP='<script>'+(d/'src/pop.js').read_text().strip()+'</script>'
-SITE=f'''<!--site--><div class="site"><nav aria-label="사이트 안내"><a href="/about/">이 사이트에 대하여</a><a href="/privacy/">개인정보 안내</a><a href="https://www.youtube.com/@ildaman_gojeon">유튜브</a></nav><p>{WHO} <i><a href="/#about">문의</a></i></p><p>© 2026 읽다 만 고전</p></div>{POP}<!--/site-->'''
+# 홈 화면에서 앱처럼 열면 브라우저 단추가 없으므로 아래에 뒤로, 앞으로, 공유를 띄운다. 브라우저로 볼 때는 아무것도 하지 않는다
+AJ=(d/'src/app.js').read_text();put('app.js',AJ);APP=f'<script defer src="/app.js?v={hashlib.md5(AJ.encode()).hexdigest()[:8]}"></script>'
+SITE=f'''<!--site--><div class="site"><nav aria-label="사이트 안내"><a href="/about/">이 사이트에 대하여</a><a href="/privacy/">개인정보 안내</a><a href="https://www.youtube.com/@ildaman_gojeon">유튜브</a></nav><p>{WHO} <i><a href="/#about">문의</a></i></p><p>© 2026 읽다 만 고전</p></div>{POP}{APP}<!--/site-->'''
 for k,t,w in (('about','이 사이트에 대하여, 읽다 만 고전','읽다 만 고전을 누가 어떻게 만드는지, 원문을 어디에서 가져왔는지 적었습니다.'),('privacy','개인정보 안내, 읽다 만 고전','읽다 만 고전이 모으지 않는 것과 기기에만 남는 것을 적었습니다.')):
     put(f'{k}/index.html',page(head(t,w,f'/{k}/'),f'<main><article class="pg ab">{fill((d/f"src/안내/{k}.html").read_text())}<nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>',TOP.replace('<a href="/juyeok/">때를 읽는 주역</a>','<a href="/#books">책장</a>')))
 put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>'))
