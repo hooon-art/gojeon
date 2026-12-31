@@ -1,0 +1,42 @@
+# 글 위 큰 그림의 설명과 출처. 쪽 | 그림(art/<이름>.webp) | 설명 | 위키미디어 공용의 파일 이름 (다른 곳이면 주소 | 곳 이름)
+# 모두 저작권이 끝났거나 자유 이용(CC0)인 것만 쓴다. 넣기 전에 파일 쪽에서 이용 조건을 확인한다
+zarathustra/down | down | 1900년 무렵의 오버엥가딘 골짜기, 스위스. 니체가 여름마다 머물던 실스마리아가 이 호숫가에 있다. | Oberes Engadin Maloja und Silsersee um 1900.jpg
+zarathustra/beyond | beyond | 1882년 9월에 찍은 번개. 윌리엄 제닝스, 필라델피아. | Igoe 3-Jennings-First-Photograph-of-Lightning.jpg
+zarathustra/rope | rope | 줄을 타고 나이아가라강을 건너는 블롱댕, 1859년. 사진 윌리엄 잉글랜드. | William England - Blondin crossing Niagara river.jpg
+zarathustra/last-man | last-man | 풀밭에 누운 부부, 오노레 도미에의 석판화, 19세기. | Ne l'effraye pas Eudoxie. N°2. G.1567 (1 of 2).jpg
+zarathustra/night | night | 달빛 아래의 거리. 존 앳킨슨 그림쇼, 19세기. | John Atkinson Grimshaw - Street Scene in Moonlight.jpg
+zarathustra/companions | companions | 달을 바라보는 두 사람. 카스파르 다비트 프리드리히, 1825~1830년 무렵. | Friedrich - Two Men Contemplating the Moon.jpg
+zarathustra/three-changes | three-changes | 낙타 행렬, 18세기 프랑스의 소묘. | French 18th Century, Camel Caravan, NGA 91242.jpg
+origin/pigeons | pigeons | 공작비둘기. 다윈이 1868년에 낸 책에 실린 그림. | Darwin Domestic 121.png
+origin/struggle | struggle | 노래지빠귀. 나우만의 새 도감, 1905년 판. | Naumann (I. 26) (6008183691).jpg
+origin/selection | selection | 다윈의 공책, 1837년. 갈라져 나온 가지를 그리고 그 위에 “내 생각에는(I think)”이라고 적었다. | Darwin Tree 1837.png
+origin/eye | eye | 눈의 속을 그린 판화, 1780년. | A complete physico-medical and chirurgical treatise on the human eye- and a demonstration of natural vision Fleuron T153844-6.png
+origin/bank | bank | 큰 풀밭 한 조각. 알브레히트 뒤러, 1503년. | Albrecht Dürer - The Large Piece of Turf, 1503 - Google Art Project.jpg
+origin/descent | descent | 찰스 다윈, 1868년 무렵. 사진 줄리아 마거릿 캐머런. | Charles Darwin by Julia Margaret Cameron, c. 1868.jpg
+uisan/gate | gate | 책을 읽다 쉬는 선비. 정선, 18세기. | Jeong Seon-Taking a reast after reading books-1.jpg
+uisan/equal | equal | 연꽃과 잠자리. 김홍도, 1800년 무렵. | Kim Hong-do, Lotus-Dragonflies.jpg
+uisan/earth | earth | 곤여만국전도(坤輿萬國全圖)를 베껴 색을 입힌 판, 17세기. 마테오 리치가 1602년에 만든 세계 지도다. | Kunyu Wanguo Quantu (坤輿萬國全圖).jpg
+uisan/center | center | 조선에서 손으로 그린 별자리 그림. | (Korean Celestial and zodiacal constellation chart). (IA dr korean-celestial-and-zodiacal-constellation-chart-11806001).jpg
+uisan/border | border | 청나라 책에 그려진 조선 사람. 황청직공도(皇淸職貢圖), 18세기. | Huang Qing Zhigong Tu - Korea (cropped).jpg
+yeolha/cry | cry | 요양의 백탑, 1930~1940년대의 그림엽서. 박지원이 들판을 처음 본 날 멀리 보인 탑이다. | 『遼陽名所風景絵葉書』3（京都大学附属図書館所蔵）.jpg
+yeolha/tile | tile | 청나라 때의 기와, 중국 선양 랴오닝성박물관. 사진 게리 토드. | Qing Glazed Pottery Roof Tile End (14153015401).jpg
+yeolha/tiger | tiger | 까치와 호랑이, 조선 시대의 민화. | Minhwa-Tiger and magpie-02.jpg
+yeolha/river | river | 북경 북쪽, 만리장성이 지나는 남구 골짜기, 1877년. 사진 토머스 차일드. | Thomas Child - The Great Wall of China, Nankou Pass, 1877 NA01-87.jpg
+yeolha/elephant | elephant | 코끼리. 청나라 화가 민정(閔貞), 1788년. 박지원이 코끼리를 본 지 여덟 해 뒤의 그림이다. | Min Zhen - Elephant, Horse, and Hare - 1985.71.1 - Cleveland Museum of Art.tiff
+gyeokmong/reading | reading | 이이가 태어난 강릉 오죽헌. 사진 최광모, 2015년. | 20151003OjukheonDSC03018.jpg
+gyeokmong/start | start | 첫 장 「입지」의 첫 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/habits | habits | 둘째 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/posture | posture | 셋째 장의 첫 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/parents | parents | 다섯째 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/mourning | mourning | 여섯째 장의 한 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/rites | rites | 일곱째 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/home | home | 여덟째 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/others | others | 아홉째 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+gyeokmong/world | world | 마지막 장이 시작하는 쪽, 이이의 글씨. 1928년에 석판으로 찍은 책이고, 빛깔은 뒤집었다. | https://www.nl.go.kr/NL/contents/search.do?kwd=CNTS-00047981711 | 국립중앙도서관
+juyeok/guide/coin | coin | 상평통보(常平通寶). 조선 후기에 쓰던 동전이다. | Sangpyeong Tongbo (常平通寶) – Treasury Department (戸) The Heberden Coin Room.jpg
+juyeok/guide/who | who | 복희(伏羲). 송나라 화가 마린, 13세기. 팔괘를 처음 그렸다고 전해 오는 사람이다. | Ma-Lin-Fuxi-and-turtle.jpg
+juyeok/guide/why64 | why64 | 철학자 라이프니츠가 가지고 있던 예순네 괘 그림, 1701년. | Diagram of I Ching hexagrams owned by Gottfried Wilhelm Leibniz, 1701.jpg
+juyeok/gua/01-geon | 01-geon | 용, 18세기 조선의 그림. | Korean ink and color painting of dragon, 18th century, Chosôn dynasty, Honolulu Academy of Arts.jpg
+juyeok/gua/15-gyeom | 15-gyeom | 비 갠 뒤의 인왕산. 정선, 1751년. | Inwangjesaekdo.jpg
+juyeok/gua/47-gon | 47-gon | 연못의 새. 청나라 화가 팔대산인, 1690년. | Bada Shanren (Zhu Da) - Birds in a lotus pond - 1989.363.135 - Metropolitan Museum of Art.jpg
+juyeok/gua/64-mije | 64-mije | 섣달그믐 밤에 모인 여우들. 우타가와 히로시게, 1857년. | 名所江戸百景 王子装束ゑの木大晦日の狐火-Shozokuenoki Tree at Oji- Fox–fires on New Years Eve MET DP121555.jpg
