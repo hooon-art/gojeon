@@ -1,0 +1,20 @@
+# 2026-12-31 채널을 새로 시작하며 사이트에서 뗀 영상. 유튜브에서는 비공개. 쪽 | 유튜브 번호 | 제목 | 길이
+# 다시 붙이려면 videos.txt(차라투스트라 등)나 juyeok-videos.txt(주역)에 줄을 되돌리고 build.py를 돌린다
+
+## videos.txt
+down | 0Bop-jQeRH4 | 차라투스트라는 왜 산을 내려왔을까 | 1분 51초
+beyond | dYwPNJ2X3bs | 니체가 말하는 초인의 진짜 의미 | 1분 29초
+rope | 62o5G_j5jqM | 왜 차라투스트라는 떨어지는 사람을 사랑했을까 | 1분 30초
+last-man | zj0OQvac8RU | 니체가 말한 가장 편안하고 하찮은 인간 | 1분 4초
+three-changes | wpWj_Z0nrvQ | 니체의 낙타, 사자, 아이가 진짜 뜻하는 것 | 1분 31초
+
+## juyeok-videos.txt
+guide/coin | tzG8zM0_qk0 | 주역이 같은 질문을 거절하는 이유 | 1분 22초
+guide/saju | h_4Rv4nDs10 | 사주와 토정비결 그리고 주역의 진짜 차이 | 1분 31초
+gua/01-geon | pzMMZ4fTw2c | 주역 첫 장에 숨겨진 용의 진짜 이야기 | 1분 23초
+gua/15-gyeom | eL7_2TFqVn0 | 진짜 겸손이 땅속의 산인 이유 | 1분 32초
+gua/47-gon | PF2Ew3OOvt0 | 주역 47번 곤괘, 물 마른 연못을 지나는 법 | 1분 47초
+gua/64-mije | Xl0w_2BMQok | 끝을 비워둔 주역과 꼬리를 적신 여우 | 1분 23초
+
+## build.py의 LISTEN
+listen | -5qPYlWQ0hc | 차라투스트라 다섯 장면 이어 듣기 | 7분 20초

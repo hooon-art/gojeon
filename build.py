@@ -32,7 +32,7 @@ s=s.replace('https://claude.ai/artifact/5CKZHTbmisvCi2ERyPkakG','/zarathustra/')
 if ready:
     s=s.replace(' 영상은 아직 올리지 않아 제목만 보입니다.','')
 # 이어 듣기 영상은 책 쪽에 접어 둔다. 첫 화면에는 영상 창을 넣지 않는다
-LISTEN=player('listen','-5qPYlWQ0hc','차라투스트라 다섯 장면 이어 듣기','7분 20초',1)
+LISTEN=''  # 옛 이어 듣기 영상은 src/보관/옛영상.txt에
 # 책장: src/책장.txt에 한 줄을 더하면 표지가 꽂힌다. 여섯 권부터 분야 단추가 저절로 생긴다
 R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().splitlines() if l.strip() and l[0]!='#']
 def cover(r):
@@ -72,7 +72,7 @@ def book(k,B):
         L=[x for x in b.strip().split('\n') if x];P.append((*L[0].split(' | '),dict(x.split(': ',1) for x in L[1:])))
     foot='<footer>'+''.join(f'<p>{x}</p>' for x in B['끝글'])+'</footer>'
     rows=''.join(f'<a class="bk" href="/{k}/{s}/"><div><b>{e(t)}</b><span>{e(q["한마디"])}</span></div><small>{e(w)}</small></a>' for t,w,s,q in P)
-    listen=f'<details class="vid" id="video"><summary>읽기 힘든 날에는 영상으로 듣기, {B["이어 듣기"][0]}</summary>{B["이어 듣기"][1]}</details><script>if(location.hash==="#video")document.getElementById("video").open=true</script>' if B.get('이어 듣기') else ''
+    listen=f'<details class="vid" id="video"><summary>읽기 힘든 날에는 영상으로 듣기, {B["이어 듣기"][0]}</summary>{B["이어 듣기"][1]}</details><script>if(location.hash==="#video")document.getElementById("video").open=true</script>' if B.get('이어 듣기') and B['이어 듣기'][1] else ''
     put(f'{k}/index.html',page(head(B['쪽 제목'],B['설명'],f'/{k}/'),f'<main>\n<div class="wn"><div><a class="home" href="/">읽다 만 고전</a><h1>{B["제목"].replace("|","<br>")}</h1><p>{B["부제"]}</p></div><img src="/{k}/window.webp" alt="{B["그림"]}" width="2400" height="1211"></div><p class="lead">{nb(B["소개"])}</p><h2>차례</h2><nav class="idx" aria-label="글 목록">{rows}</nav>{listen}\n</main>{foot}'))
     name=B['제목'].replace('|',' ');top=TOP.replace('<a href="/juyeok/">때를 읽는 주역</a>',f'<a href="/{k}/">{name}</a>')
     for i,(t,w,s,q) in enumerate(P):
