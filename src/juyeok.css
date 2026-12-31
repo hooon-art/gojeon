@@ -74,9 +74,10 @@ article>section>h2:not(.bm),.fold h2,.ez h2{color:var(--mut)}
 /* 발 */
 footer{max-width:none;margin-top:120px;padding:52px max(var(--g),calc(50% - 620px)) 60px;font-size:15px}footer .mt{display:block;font:700 20px/1.5 var(--gb);color:var(--ink);margin-bottom:16px}footer p+.site{border:0;margin-top:16px;padding:0}footer>p{max-width:46em}
 .bar{top:92px}section,.e{scroll-margin-top:60px}
-@media(max-width:1000px){.idx,.idx.n3,.idx.n5,.h4{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}.fr{grid-template-columns:1fr;gap:26px}}
+@media(min-width:1001px){.wn p{max-width:29vw}}
+@media(max-width:1000px){.wn{height:auto;background:none;color:inherit;display:flex;flex-direction:column-reverse}.wn img{aspect-ratio:16/9;object-position:100% 50%;height:auto}.wn>div{position:static;width:100%;padding-top:26px}.idx,.idx.n3,.idx.n5,.h4{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 18px}.fr{grid-template-columns:1fr;gap:26px}}
 @media(max-width:640px){html{scroll-padding-top:76px}main,:root[data-size="2"] main,:root[data-size="3"] main{padding:0 18px}.top>div{height:64px}.bar{top:64px;margin-inline:-18px}.top a.nm{font-size:22px}.top nav{gap:0}.set{top:58px}
-.wn{height:auto;background:none;color:inherit}.wn{display:flex;flex-direction:column-reverse}.wn img{aspect-ratio:1/1;object-position:88% 50%;height:auto}.wn>div{position:static;width:100%;padding-top:26px}.wn h1,.hero h1,.ab .hero h1{font-size:29px}.wn p,.hero .look{font-size:18px}.hero{height:420px}.hero.no{height:260px}.hero .t{bottom:32px}article .cap{margin-bottom:44px}
+.wn img{aspect-ratio:1/1;object-position:88% 50%}.wn h1,.hero h1,.ab .hero h1{font-size:29px}.wn p,.hero .look{font-size:18px}.hero{height:420px}.hero.no{height:260px}.hero .t{bottom:32px}article .cap{margin-bottom:44px}
 .lead{margin-top:32px}main>h2{margin:72px 0 30px}.hm0>section{padding-top:72px}.hm0>section+section::before{margin-bottom:60px}.hm0 .d,.more .d{margin-bottom:30px}.idx,.idx.n3,.idx.n5{gap:34px 14px}.idx small{margin-top:11px}.idx i:first-child:not(:last-child){display:none}.idx .bk b{font-size:17px}
 .h4,.pan .cols{grid-template-columns:1fr;gap:26px}.fr h3{font-size:23px}.ab>h2,.wg h2{margin-top:56px;font-size:24px}.more{padding-top:80px}.td{margin:72px 0 52px}footer{margin-top:80px}}
 @media(prefers-reduced-motion:reduce){.idx img{transition:none}}
