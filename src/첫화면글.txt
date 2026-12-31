@@ -1,0 +1,13 @@
+# 첫 화면 '한 편씩 읽기'에 보이는 글, 보이는 차례대로. 네 편씩 세 줄
+gyeokmong/reading
+yeolha/cry
+zarathustra/three-changes
+origin/pigeons
+uisan/center
+gyeokmong/start
+juyeok/guide/coin
+zarathustra/down
+yeolha/river
+origin/struggle
+uisan/earth
+yeolha/elephant
