@@ -10,7 +10,7 @@ def head(t,desc,path,kind='article'):
 <link rel="canonical" href="{U}{path}">{ICON}{(d/'src/검색등록.txt').read_text().strip() if path=='/' else ''}
 <meta property="og:site_name" content="읽다 만 고전"><meta property="og:type" content="{kind}"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{U}{path}">
-<meta property="og:image" content="{U}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'''
+<meta property="og:image" content="{U}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'''
 def put(p,s): f=d/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s)
 def swap(s,h): return re.sub(r'<title>.*?<meta name="viewport"[^>]*>',lambda m:h,s,count=1,flags=re.S)
 # 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 번호가 비면 제목만 보인다
@@ -112,7 +112,7 @@ AJ=(d/'src/app.js').read_text();put('app.js',AJ);APP=f'<script defer src="/app.j
 SITE=f'''<!--site--><div class="site"><nav aria-label="사이트 안내"><a href="/about/">이 사이트에 대하여</a><a href="/privacy/">개인정보 안내</a><a href="https://www.youtube.com/@ildaman_gojeon">유튜브</a></nav><p>{WHO} <i><a href="/#about">문의</a></i></p><p>© 2026 읽다 만 고전</p></div>{POP}{APP}<!--/site-->'''
 for k,t,w in (('about','이 사이트에 대하여, 읽다 만 고전','읽다 만 고전을 누가 어떻게 만드는지, 원문을 어디에서 가져왔는지 적었습니다.'),('privacy','개인정보 안내, 읽다 만 고전','읽다 만 고전이 모으지 않는 것과 기기에만 남는 것을 적었습니다.')):
     put(f'{k}/index.html',page(head(t,w,f'/{k}/'),f'<main><article class="pg ab">{fill((d/f"src/안내/{k}.html").read_text())}<nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>',TOP.replace('<a href="/juyeok/">때를 읽는 주역</a>','<a href="/#books">책장</a>')))
-put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>'))
+put('404.html',page('<meta name="robots" content="noindex">'+head('없는 쪽입니다, 읽다 만 고전','찾으시는 쪽이 없습니다.','/404.html'),'<main><article class="pg ab"><h1>없는 쪽입니다</h1><p class="look">주소가 바뀌었거나 잘못 적힌 것 같습니다.</p><p class="lost"><img src="/look/cat-walk.webp" alt="어디론가 걸어가는 고양이" width="640" height="376"></p><nav class="pn"><a href="/">첫 화면으로 가기</a></nav></article></main><footer></footer>'))
 # 주역 영상: 쪽 | 유튜브 번호 | 제목 | 길이. 글 위에는 링크만, 영상은 글 끝에 붙이고, 주역 첫 쪽에는 접어 둔 목록만 둔다
 J=[[x.strip() for x in l.split('|')] for l in (d/'src/juyeok-videos.txt').read_text().splitlines() if l.strip()]
 def once(p,r,x):

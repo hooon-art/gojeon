@@ -1,5 +1,5 @@
-"""모든 쪽에 새 모습(2027-01-01, 흰 벽과 펼친 책과 검은 고양이)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
-머리 띠, 책과 글 위의 벽(책 이름, 제목, 펼친 책 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
+"""모든 쪽에 새 모습(2027-01-01, 책장과 색 면과 옛 그림)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
+머리 띠, 책과 글 머리의 색 면(책 이름, 제목, 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
 import re,html,json,hashlib,urllib.parse
 from 책장그림 import hero
 e=html.escape
@@ -63,7 +63,7 @@ class Look:
                 x=x.replace('</article>',f'</article><!--more--><section class="more"><h2>이어서 읽기</h2><p class="d">다른 책에서 고른 글</p><nav class="idx n4" aria-label="이어서 읽기">{s.cards(r)}</nav></section><!--/more-->',1)
             elif '<article' in x:  # 안내 쪽과 없는 쪽
                 x,n=re.subn(r'(<article[^>]*>)(\s*<h1>.*?</h1><p class="look">.*?</p>)',lambda m:f'{m[1]}<!--hero--><div class="at ca"><div><!--/hero-->{m[2]}<!--hend--></div></div><!--/hend-->',x,count=1,flags=re.S);assert n,p
-            elif k in s.bk:  # 책 첫 쪽: 펼친 책 그림과 물음 하나
+            elif k in s.bk:  # 책 첫 쪽: 옛 그림과 물음 하나
                 x=re.sub(r'<p class="q">.*?</p>','',x)
                 x,n=re.subn(r'<div class="wn[^"]*">(<div>.*?)(</div>)(?:<img[^>]*>|<span class="[pf][^"]*">.*?</span>)(</div>)',lambda m:f'<div class="wn k-{k}">{m[1]}<p class="q">{e(s.bk[k][0])}</p>{m[2]}{s.scene(k,s.bk[k][3])}{m[3]}',x,count=1,flags=re.S);assert n,p
             x=x.replace(PL,'').replace('<link href="/juyeok/assets/site.css',PL+'<link href="/juyeok/assets/site.css',1)

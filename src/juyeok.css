@@ -119,3 +119,4 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 .hm0>#video{display:block;padding-inline:0}#video>div{padding:56px 18px 40px}#how ol{grid-template-columns:repeat(2,minmax(0,1fr))}#how b{font-size:22px}.hm0>#about{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(prefers-reduced-motion:reduce){.cat,.six .f img,.six a>span::after{transition:none}.off .jeon{animation-duration:.01s!important}}
 /* 안내 창 */.priv .at{display:block;min-height:0;margin:0;padding:0;background:none;color:inherit}.priv .at>div:first-child{padding:0}.priv .at h1{font-size:30px}.priv .at .look{font:inherit;margin-bottom:12px}
+.lost{margin:0 0 40px}.lost img{display:block;width:min(420px,100%);height:auto}
