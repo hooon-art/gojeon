@@ -1,6 +1,7 @@
-"""모든 쪽에 새 모습(2027-01-01, 흰 벽과 펼친 책과 검은 고양이)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
-머리 띠, 책과 글 위의 벽(책 이름, 제목, 펼친 책 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
+"""모든 쪽에 새 모습(2027-01-01, 책장과 색 면과 옛 그림)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
+머리 띠, 책과 글 머리의 색 면(책 이름, 제목, 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
 import re,html,json,hashlib,urllib.parse
+from 책장그림 import hero,tower
 e=html.escape
 def rows(p): return [[y.strip() for y in l.split(' | ')] for l in p.read_text().splitlines() if l.strip() and l[0]!='#']
 def card(p,tags,cls=''):
@@ -23,19 +24,20 @@ class Look:
     def cards(s,ps,own=False): return ''.join(card(s.P[p],[s.P[p]['w']] if own else [s.P[p]['g'],s.P[p]['b']]) for p in ps)
     def idx(s,ps,label='글 목록'): return f'<nav class="idx n{ {5:5,6:3,7:4,10:5}.get(len(ps),4)}" aria-label="{label}">{s.cards(ps,True)}</nav>'
     def scene(s,k,alt='',lazy=''):
-        return f'<span class="p"><img src="/look/{k}.webp" alt="{e(alt)}" width="1100" height="821"{lazy}><img class="c c-{k}" src="/look/cat-{s.bk[k][2]}.webp" alt=""{lazy}></span>'
+        return f'<span class="f f-{s.bk[k][2]}"><img src="/look/{s.bk[k][2]}.webp" alt="{e(alt)}"{lazy}></span>'
     def home(s,t,listen):
         s.first=[r[0] for r in rows(s.d/'src/첫화면글.txt')];lz=' loading="lazy"'
-        sh=''.join(f'<a href="{e(r[7])}">{s.scene(r[6],"",lz)}<b>{e(s.bk[r[6]][0])}</b><span>{e(s.full[r[6]])}</span><i>{e(s.bk[r[6]][1])}</i></a>' for r in s.shelf if r[7])
+        url={r[6]:r[7] for r in s.shelf}
+        sh=''.join(f'<a class="k-{k}" href="{url[k]}"><b>{e(b[0])}</b><span>{e(s.name[k])}</span>{s.scene(k,b[3])}</a>' for k,b in s.bk.items())
         w=''.join(f'<a href="/{p}/"><b>{e(a)}</b><span>{e(s.P[p]["h"])} <i>{e(s.P[p]["b"])}</i></span><img src="/art/s/{s.P[p]["i"]}.webp" alt="" width="720" height="480" loading="lazy"></a>' for a,p in rows(s.d/'src/고민.txt'))
-        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="bks" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen)):
+        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen),('<!--그림책장-->',hero()),('<!--책탑-->',tower())):
             assert a in t,a;t=t.replace(a,b)
         return t
     def run(s):
         d=s.d;j=json.dumps(dict(books=[[v,f'/{k}/'] for k,v in s.full.items()],kinds=list(dict.fromkeys(s.kind.values())),posts=[{k:p[k] for k in 'hsbgu'} for p in s.P.values()]),ensure_ascii=False,separators=(',',':'))
         (d/'posts.json').write_text(j+'\n');u=(d/'src/ui.js').read_text();(d/'ui.js').write_text(u);v=lambda t:hashlib.md5(t.encode()).hexdigest()[:8]
         UI=f'<!--ui--><script src="/ui.js?v={v(u)}" data-p="/posts.json?v={v(j)}"></script><!--/ui-->'
-        PL='<link rel="preload" href="/look/classic-a.woff2" as="font" type="font/woff2" crossorigin>'
+        PL='<link rel="preload" href="/look/danjung-a.woff2" as="font" type="font/woff2" crossorigin>'
         SV='<svg viewBox="0 0 24 24" aria-hidden="true">'
         for f in sorted(d.rglob('*.html')):
             if 'src' in f.relative_to(d).parts: continue
@@ -48,20 +50,22 @@ class Look:
             if p=='juyeok':
                 x,n=re.subn(r'<nav class="idx.*?</nav>',lambda m:s.idx(['juyeok/'+r[0] for r in rows(d/'src/juyeok-first.txt')],'처음 읽을 글'),x,count=1,flags=re.S);assert n
             if read:
-                tag=f'<p class="bt"><a href="/{k}/">{e(s.full[k])}</a></p>';c=s.pic.get(p);fig=''
+                tag=f'<p class="bt"><a href="/{k}/">{e(s.full[k])}</a></p>';c=s.pic.get(p);fig=pic=''
                 if c:
                     u=c[2] if c[2].startswith('https:') else 'https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(c[2].replace(' ','_'))
-                    fig=f'<figure class="pic src"><img src="/art/{c[0]}.webp" alt="" width="1500" height="1000"><figcaption>{e(c[1])} <a href="{e(u)}" target="_blank" rel="noopener">{e(c[3]) if len(c)>3 else "위키미디어 공용"}</a></figcaption></figure>'
-                if 'class="hd"' in x: at,T,z=f'<div class="at gua">{tag}',r'<header class="hd">.*?</header>','<img class="sit" src="/look/cat-loaf.webp" alt="" width="360" height="260"></div>'
-                else: at,T,z=f'<div class="at"><div>{tag}',r'<h1>.*?</h1><p class="look">.*?</p>' if 'class="pg ab"' in x else r'(?:<p class="no"[^>]*>[^<]*</p>)?<h1>.*?</h1>',f'</div>{s.scene(k)}</div>'
+                    pic=f'<img class="big1" src="/art/{c[0]}.webp" alt="" width="1500" height="1000" fetchpriority="high">'
+                    cap=f'{e(c[1])} <a href="{e(u)}" target="_blank" rel="noopener">{e(c[3]) if len(c)>3 else "위키미디어 공용"}</a>'
+                    fig=f'<figure class="pic src">{pic}<figcaption>{cap}</figcaption></figure>' if 'class="hd"' in x else f'<p class="cap">{cap}</p>'
+                if 'class="hd"' in x: at,T,z=f'<div class="at gua k-juyeok">{tag}',r'<header class="hd">.*?</header>','</div>'
+                else: at,T,z=f'<div class="at k-{k}"><div>{tag}',r'<h1>.*?</h1><p class="look">.*?</p>' if 'class="pg ab"' in x else r'(?:<p class="no"[^>]*>[^<]*</p>)?<h1>.*?</h1>',f'</div>{pic or s.scene(k)}</div>'
                 x,n=re.subn(r'(<article[^>]*>)(\s*'+T+')',lambda m:f'{m[1]}<!--hero-->{at}<!--/hero-->{m[2]}<!--hend-->{z}{fig}<!--/hend-->',x,count=1,flags=re.S);assert n,p
                 r=[q for q in s.first if s.P[q]['k']!=k];i=int(v(p),16)%len(r);r=(r+r)[i:i+4]
                 x=x.replace('</article>',f'</article><!--more--><section class="more"><h2>이어서 읽기</h2><p class="d">다른 책에서 고른 글</p><nav class="idx n4" aria-label="이어서 읽기">{s.cards(r)}</nav></section><!--/more-->',1)
             elif '<article' in x:  # 안내 쪽과 없는 쪽
-                x,n=re.subn(r'(<article[^>]*>)(\s*<h1>.*?</h1><p class="look">.*?</p>)',lambda m:f'{m[1]}<!--hero--><div class="at ca"><div><!--/hero-->{m[2]}<!--hend--></div><img src="/look/cat-{"back" if p=="." else "front"}.webp" alt=""></div><!--/hend-->',x,count=1,flags=re.S);assert n,p
-            elif k in s.bk:  # 책 첫 쪽: 펼친 책 그림과 물음 하나
+                x,n=re.subn(r'(<article[^>]*>)(\s*<h1>.*?</h1><p class="look">.*?</p>)',lambda m:f'{m[1]}<!--hero--><div class="at ca"><div><!--/hero-->{m[2]}<!--hend--></div></div><!--/hend-->',x,count=1,flags=re.S);assert n,p
+            elif k in s.bk:  # 책 첫 쪽: 옛 그림과 물음 하나
                 x=re.sub(r'<p class="q">.*?</p>','',x)
-                x,n=re.subn(r'(<div class="wn"><div>.*?)(</div>)(?:<img[^>]*>|<span class="p">.*?</span>)(</div>)',lambda m:f'{m[1]}<p class="q">{e(s.bk[k][0])}</p>{m[2]}{s.scene(k,s.bk[k][3])}{m[3]}',x,count=1,flags=re.S);assert n,p
+                x,n=re.subn(r'<div class="wn[^"]*">(<div>.*?)(</div>)(?:<img[^>]*>|<span class="[pf][^"]*">.*?</span>)(</div>)',lambda m:f'<div class="wn k-{k}">{m[1]}<p class="q">{e(s.bk[k][0])}</p>{m[2]}{s.scene(k,s.bk[k][3])}{m[3]}',x,count=1,flags=re.S);assert n,p
             x=x.replace(PL,'').replace('<link href="/juyeok/assets/site.css',PL+'<link href="/juyeok/assets/site.css',1)
             if p!='.' or f.name!='index.html': x=x.replace('<!--site--><div class="site">','<!--site--><div class="site"><p class="mt">덮은 것은 당신 탓이 아닙니다</p>',1)
             f.write_text(x.replace('</body>',UI+'</body>'))

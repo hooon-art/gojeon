@@ -9,7 +9,7 @@ def index(x,first):
     td=re.search(r'<div id="today".*?</div></div></div></div>',x,re.S)[0][:-12]
     rows=''.join(f'<a class="bk" href="/juyeok/{p}/"><div><b>{html.escape(t)}</b><span>{html.escape(y)}</span></div><small>{html.escape(w)}</small></a>' for p,t,y,w in first)
     x=one(r'<header class="top">.*?</header>',lambda m:'',x)
-    x=one(r'<div class="hero">.*?</div></div></div></div>\n?',lambda m:'<div class="wn"><div><a class="home" href="/">읽다 만 고전</a><h1>때를 읽는<br>주역</h1><p>앞날을 맞히기보다, 지금을 헤아리는 책.</p></div><img src="/look/juyeok.webp" alt=""></div><p class="lead">아주 오래 읽혀 온 동아시아의 고전입니다. 예순네 개의 그림마다 사람이 겪는 한때를 적었습니다. 여기서는 한문 원문을 모두 옮기고, 옛사람들의 풀이와 함께 오늘의 말로 읽습니다.</p><h2>처음이라면 이 다섯 편부터</h2><nav class="idx" aria-label="처음 읽을 글">'+rows+'</nav><!--vids-->'+td,x)
+    x=one(r'<div class="hero">.*?</div></div></div></div>\n?',lambda m:'<div class="wn"><div><a class="home" href="/">읽다 만 고전</a><h1>때를 읽는<br>주역</h1><p>앞날을 맞히기보다, 지금을 헤아리는 책.</p></div><img src="/look/bokhui.webp" alt=""></div><p class="lead">아주 오래 읽혀 온 동아시아의 고전입니다. 예순네 개의 그림마다 사람이 겪는 한때를 적었습니다. 여기서는 한문 원문을 모두 옮기고, 옛사람들의 풀이와 함께 오늘의 말로 읽습니다.</p><h2>처음이라면 이 다섯 편부터</h2><nav class="idx" aria-label="처음 읽을 글">'+rows+'</nav><!--vids-->'+td,x)
     x=one(r'<p class="cr">.*?</p>\n?',lambda m:'',x)
     a,b=x.split('<!--vids-->');b=re.sub(r'<p class="lead">.*?</p>\n?','',b,count=1,flags=re.S)
     return a+'<!--vids-->'+b
