@@ -1,4 +1,4 @@
-# 첫 화면 '한 편씩 읽기'에 보이는 글, 보이는 차례대로. 네 편씩 세 줄
+# 글 끝 '이어서 읽기'에 돌아가며 나오는 글. 첫 화면의 고민 여섯 줄은 src/고민.txt
 gyeokmong/reading
 yeolha/cry
 zarathustra/three-changes
