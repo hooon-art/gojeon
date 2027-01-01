@@ -1,7 +1,7 @@
 """src의 글과 틀로 사이트를 만든다: python3 build.py"""
 import re,html,pathlib,sys,hashlib;sys.dont_write_bytecode=True
 d=pathlib.Path(__file__).resolve().parent;e=html.escape;U='https://gojeon.cooktalk.blog'
-# 홈 화면 아이콘: 채널 프로필의 고양이(apple-touch-icon.png, icon-192.png, icon-512.png). 주역 쪽에도 build 때 넣는다
+# 홈 화면 아이콘: 채널 프로필과 같은, 변상벽의 고양이를 본떠 새로 그린 얼굴과 한지, 붉은 책갈피(apple-touch-icon.png, icon-192.png, icon-512.png). 주역 쪽에도 build 때 넣는다
 ICON='<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="읽다 만 고전">'
 def head(t,desc,path,kind='article'):
     return f'''<title>{e(t)}</title>
