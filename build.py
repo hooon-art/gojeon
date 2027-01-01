@@ -26,7 +26,7 @@ def player(k,i,t,n,wide=0):
 def film(k):
     i,t,n,*w=V[k]
     return player(k,i,t,n,w)+'\n' if i else ''
-# 첫 화면의 '듣기' 단추는 videos.txt의 맨 아래 줄, 곧 가장 새 영상으로 간다
+# 첫 화면의 듣기 목록은 src/긴영상.txt
 # 책장: src/책장.txt에 한 줄을 더하면 첫 화면에 그림이 하나 늘어난다. 그림은 look/<폴더>.webp, 물음은 src/책그림.txt
 R=[[x.strip() for x in l.split('|')] for l in (d/'src/책장.txt').read_text().splitlines() if l.strip() and l[0]!='#']
 # 차라투스트라: 주역 쪽과 같은 스타일 파일(juyeok/assets/site.css), 같은 틀을 쓴다. 따로 스타일을 두지 않는다
@@ -96,10 +96,11 @@ URLS=[u for k,B in BOOKS.items() for u in book(k,B)]
 # 새 모습: 그림 차례, 첫 화면, 머리 띠. 규칙은 src/look.py
 import look
 LK=look.Look(d,PS,R);LK.eum=re.search(r'<div class="set">.*</div>(?=</details>)',cut('<header class="top">','</header>'),re.S)[0];LK.set=re.search(r'<div class="set">.*</div>(?=</details>)',TOP,re.S)[0]
-NEW=[k for k in V if V[k][0]][-1];LURL=next(f"/{b}/{NEW}/#v" for b,P in PS.items() for x in P if x[2]==NEW);LISTEN=next(f'<a class="go1" href="/{b}/{NEW}/#v">{e(V[NEW][1].split(", ")[-1])} 듣기, {V[NEW][2]}</a>' for b,P in PS.items() for x in P if x[2]==NEW)
+LONG=[[x.strip() for x in l.split('|')] for l in (d/'src/긴영상.txt').read_text().splitlines() if l.strip() and l[0]!='#']
+LISTEN='<div class="lis">'+''.join(f'<a href="https://www.youtube.com/watch?v={i}" data-v="{i}"'+(f' data-at="{a.replace(" ","T")}:00+09:00" hidden' if a else '')+f'><b>{e(q)}</b><span>{e(t)}, {n}</span></a>' for i,q,t,n,a in LONG)+'</div><p class="lm"><span>목소리는 AI로 만들었습니다.</span> <a href="https://www.youtube.com/@ildaman_gojeon/videos" hidden>긴 영상 모두 보기</a></p>'
 for k,P in PS.items():
     f=d/k/'index.html';f.write_text(f.read_text().replace('<!--차례-->',LK.idx([f'{k}/{x[2]}' for x in P])))
-put('index.html',page(head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website'),LK.home((d/'src/home.html').read_text().replace('<!--표지-->',f'<a class="cov" href="{LURL}" tabindex="-1" aria-hidden="true"><img src="/look/woman-dish.webp" alt="" width="1500" height="837" loading="lazy"></a>'),LISTEN)+'<footer></footer>'))
+put('index.html',page(head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website'),LK.home((d/'src/home.html').read_text().replace('<!--표지-->','<div class="cov"><img src="/look/woman-dish.webp" alt="" width="1500" height="837" loading="lazy"></div>'),LISTEN)+'<footer></footer>'))
 # 운영 정보: 모든 쪽 맨 아래에 같은 줄을 넣는다. 고칠 곳은 여기 하나뿐이다. 안내 글은 src/안내/
 # 상호는 일부러 비워 둔다(이름과 번호만 적기로 함). 채우면 상호와 대표로 나온다. 메일 주소는 첫 화면 안내에만 둔다
 OWN={'상호':'','대표':'이도훈','번호':'124-70-08577'}
