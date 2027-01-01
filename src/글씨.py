@@ -1,5 +1,5 @@
-"""제목 글씨(함렛 800)를 웹용으로 줄인다. OFL. fonttools와 brotli가 있어야 돈다.
-쓰는 법: python3 src/글씨.py <함렛 800 파일>. 파일은 구글 글꼴의 Hahmlet을 굵기 800으로 굳힌 것(fontTools.varLib.instancer). 지금 사이트에 나오는 글자를 a에, 나머지를 b에 담는다.
+"""제목 글씨(카페24 단정해)를 웹용으로 줄인다. 무료 글꼴. fonttools와 brotli가 있어야 돈다.
+쓰는 법: python3 src/글씨.py <단정해 파일>. 지금 사이트에 나오는 글자를 a에, 나머지를 b에 담는다.
 새 글에 a에 없는 글자가 나오면 b를 저절로 받으므로, 글을 더할 때마다 돌릴 필요는 없다"""
 import sys,re,pathlib
 from fontTools.ttLib import TTFont
@@ -18,7 +18,7 @@ def rng(s):
         if o and c==o[-1][1]+1: o[-1][1]=c
         else: o.append([c,c])
     return ','.join(f'U+{a:X}' if a==b else f'U+{a:X}-{b:X}' for a,b in o)
-for name,p in zip(('hahmlet',),sys.argv[1:]):
+for name,p in zip(('danjung',),sys.argv[1:]):
     F=TTFont(p);M=F.getBestCmap();G=F.getGlyphSet()  # 그림이 빈 글자는 빼서 다른 글씨체로 나오게 한다
     def ink(c):
         b=BoundsPen(G);G[M[c]].draw(b);return b.bounds or chr(c).isspace()

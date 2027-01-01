@@ -37,7 +37,7 @@ class Look:
         d=s.d;j=json.dumps(dict(books=[[v,f'/{k}/'] for k,v in s.full.items()],kinds=list(dict.fromkeys(s.kind.values())),posts=[{k:p[k] for k in 'hsbgu'} for p in s.P.values()]),ensure_ascii=False,separators=(',',':'))
         (d/'posts.json').write_text(j+'\n');u=(d/'src/ui.js').read_text();(d/'ui.js').write_text(u);v=lambda t:hashlib.md5(t.encode()).hexdigest()[:8]
         UI=f'<!--ui--><script src="/ui.js?v={v(u)}" data-p="/posts.json?v={v(j)}"></script><!--/ui-->'
-        PL='<link rel="preload" href="/look/hahmlet-a.woff2" as="font" type="font/woff2" crossorigin>'
+        PL='<link rel="preload" href="/look/danjung-a.woff2" as="font" type="font/woff2" crossorigin>'
         SV='<svg viewBox="0 0 24 24" aria-hidden="true">'
         for f in sorted(d.rglob('*.html')):
             if 'src' in f.relative_to(d).parts: continue

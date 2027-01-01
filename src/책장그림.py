@@ -35,13 +35,14 @@ def shelf(cls,W,H,rows,k,seed,inside,board=7):
         bg+=[f'<path fill="{c}" d="{"".join(v)}"/>' for c,v in P.items()];bg.append(f'<path fill="{CR}" d="M0 {base}h{W}v{board}H0z"/>')
     return f'<svg class="{cls}" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{"".join(bg)}{inside}</svg>'
 def hero():
-    cat=lambda x,b,h,hp,hb,xp,xb:f'<g class="cat">{im("cat-guk",x,h,b+3,cls="p0")}{im("cat-push",xp,hp,b+2,cls="p1")}{im("cat-back",xb,hb,b+2,cls="p2")}</g>'
-    a=shelf('lg1',1600,930,[(-20,122,[(262,462),(1010,1232)]),(129,366,[(88,292),(318,1000),(1318,1420)]),(373,610,[(500,1236)]),(617,800,[(118,318),(610,1052),(1272,1416)]),(807,940,[(204,452),(1002,1292)])],1,7,
-        im('cat-walk',272,108,122)+im('man-lie',1016,104,122,2)+im('man-sit',110,316,366,166)+im('man-stand',1326,214,366)+im('man-lean',124,168,800)+im('man-floor',1276,166,800)+im('cat-press',212,88,940)+im('man-nap',1008,94,940)
-        +'<text class="tt" x="326" y="346">읽다 만</text><text class="tt" x="512" y="590">고</text>'+cat(722,610,222,180,222,700,800)
-        +'<text class="ql" x="831" y="728" text-anchor="middle">어디쯤에서 덮으셨나요?</text><text class="pen" x="1060" y="540">어?</text><g class="jeon"><text class="tt" x="1034" y="590">전</text></g>')
-    b=shelf('sm1',390,716,[(-10,88,[(150,346)]),(93,222,[(14,372)]),(227,356,[(4,384)]),(361,470,[(40,164),(262,314)]),(475,584,[(88,318)]),(589,706,[(24,178),(262,360)])],.62,11,
-        im('man-lie',154,84,88,1)+im('man-lean',42,104,470)+im('man-stand',266,104,470)+im('cat-press',30,58,706)+im('man-floor',266,104,706)
-        +'<text class="tt" x="20" y="210">읽다 만</text><text class="tt" x="6" y="344">고</text>'+cat(112,356,106,84,108,106,142)
-        +'<text class="ql" x="203" y="540" text-anchor="middle">어디쯤에서 덮으셨나요?</text><text class="pen" x="278" y="318">어?</text><g class="jeon"><text class="tt" x="262" y="344">전</text></g>',4)
+    cat=lambda x,b,h,hp,hb,xp,xb:f'<g class="cat">{im("cat-guk",x,h,b+2,cls="p0")}{im("cat-push",xp,hp,b+2,cls="p1")}{im("cat-back",xb,hb,b+2,cls="p2")}</g>'
+    # 제목은 가운데 줄 하나에, 양쪽 끝에는 책
+    a=shelf('lg1',1600,930,[(-20,150,[(262,488),(1004,1252)]),(157,340,[(372,462),(806,1016),(1410,1538)]),(347,560,[(262,1338)]),(567,750,[(126,336),(616,1046),(1262,1412)]),(757,934,[(214,474),(986,1312)])],1,7,
+        im('cat-walk',270,124,150)+im('man-lie',1010,112,150,2)+im('man-stand',382,168,340)+im('cat-press',812,80,340)+im('man-lean',132,178,750)+im('man-floor',1266,172,750)+im('cat-back',300,128,934)+im('man-nap',992,106,934)
+        +'<text class="tt" x="284" y="534">읽다 만 고</text>'+cat(946,560,164,146,168,936,990)+im('man-sit',1416,262,340,134)
+        +'<text class="ql" x="831" y="676" text-anchor="middle">어디쯤에서 덮으셨나요?</text><text class="pen" x="1180" y="526">어?</text><g class="jeon"><text class="tt" x="1164" y="534">전</text></g>')
+    b=shelf('sm1',390,576,[(-10,104,[(34,134),(222,384)]),(110,220,[(54,170),(270,320)]),(226,330,[(28,364)]),(336,446,[(88,318)]),(452,566,[(18,162),(234,332)])],.62,11,
+        im('cat-walk',38,56,104)+im('man-lie',226,84,104,1)+im('man-lean',56,100,220)+im('man-stand',273,102,220)+im('cat-press',22,54,566)+im('man-floor',238,106,566)
+        +'<text class="tt" x="33" y="316">읽다 만 고</text>'+cat(237,330,57,50,66,236,252)
+        +'<text class="ql" x="203" y="399" text-anchor="middle">어디쯤에서 덮으셨나요?</text><text class="pen" x="318" y="313">어?</text><g class="jeon"><text class="tt" x="313" y="316">전</text></g>',4)
     return a+b
