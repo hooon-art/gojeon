@@ -7,7 +7,7 @@ def head(t,desc,path,kind='article'):
     return f'''<title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="{U}{path}">{ICON}
+<link rel="canonical" href="{U}{path}">{ICON}{(d/'src/검색등록.txt').read_text().strip() if path=='/' else ''}
 <meta property="og:site_name" content="읽다 만 고전"><meta property="og:type" content="{kind}"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{U}{path}">
 <meta property="og:image" content="{U}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'''
