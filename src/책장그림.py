@@ -74,4 +74,4 @@ def tower():
     g=ln(a,b,c,e)+ln(a+W,b+2,c+W,e+2)+''.join(ln(a+(c-a)*f,b+(e-b)*f,a+(c-a)*f+W,b+(e-b)*f+2) for f in (.06+.077*i for i in range(12)))
     o+=[f'<path fill="none" stroke="{s}" stroke-width="{w}" stroke-linecap="round" d="{g}"/>' for s,w in ((K,9.5),('#b98450',5.5))]
     o.append(im('chair',212,246,y)+im('cat-guk',261,76,y-62,0,1)+im('man-peel',318,318,Y,112))
-    return f'<svg class="tw" viewBox="60 20 450 972" role="img" aria-label="책을 쌓은 탑. 사다리로 반쯤 올라온 사람이 튀어나온 책에 걸터앉아 귤을 깐다. 꼭대기 의자는 고양이가 먼저 차지했다.">{"".join(o)}</svg>'
+    return f'<svg class="tw" viewBox="60 20 450 972" preserveAspectRatio="xMidYMin slice" role="img" aria-label="책을 쌓은 탑. 사다리로 반쯤 올라온 사람이 튀어나온 책에 걸터앉아 귤을 깐다. 꼭대기 의자는 고양이가 먼저 차지했다.">{"".join(o)}</svg>'

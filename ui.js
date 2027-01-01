@@ -11,4 +11,14 @@ function menu(){data(function(j){if(!M){M=box('mnu','차례');var c=el('div','',
 [['책장',j.books],['갈래',j.kinds],['안내',[['고민으로 고르기','/#ask'],['고전을 읽는 법','/#how'],['소리로 듣기','/#video'],['이 사이트에 대하여','/about/'],['문의','/#about']]]].forEach(function(g){var d=el('div'),u=el('ul');d.appendChild(el('h2',g[0]));g[1].forEach(function(x){var li=typeof x==='string'?link(x,'/#books'):link(x[0],x[1]);if(typeof x==='string')li.firstChild.onclick=function(e){e.preventDefault();M[0].close();find(x)};u.appendChild(li)});d.appendChild(u);c.appendChild(d)})}M[0].showModal()})}
 D.addEventListener('click',function(e){var a=e.target.closest('[data-ui]');if(!a||e.ctrlKey||e.metaKey||!window.HTMLDialogElement)return;e.preventDefault();a.dataset.ui==='menu'?menu():find('')});
 var b=$('.prg');if(b){var g=function(){var h=D.documentElement;b.style.width=Math.min(100,scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'};addEventListener('scroll',g,{passive:true});g()}
+/* 덮은 곳: 읽던 글과 자리를 이 기기에만 적어 둔다. 첫 화면의 #mid가 읽는다 */
+var at=$('main article'),bt=at&&$('.bt a'),pn=at&&at.querySelector('.pn');
+if(bt&&pn&&/^\/[^\/]+\/.+/.test(location.pathname)){var tx=function(e){return e.textContent.replace(/[\u3400-\u9fff]+/g,'').replace(/\s+/g,' ').trim()},
+L=[].filter.call(at.querySelectorAll('h2,h3,p,li'),function(e){return !e.closest('.cm,.pn')}),me={u:location.pathname,h:tx(at.querySelector('h1')),b:tx(bt)},tm,
+get=function(){try{return JSON.parse(localStorage.getItem('mid'))}catch(e){return null}},
+save=function(){if(scrollY<300)return;var r,nx;if(pn.getBoundingClientRect().top<innerHeight){nx=[].filter.call(pn.children,function(a){return /^다음/.test(tx(a))})[0];r=nx&&{u:nx.getAttribute('href'),h:tx(nx).replace(/^다음\s*/,''),b:me.b,n:1}}
+else{var i=0;while(i<L.length-1&&L[i].getBoundingClientRect().bottom<90)i++;r={u:me.u,h:me.h,b:me.b,i:i}}
+try{r?localStorage.setItem('mid',JSON.stringify(r)):localStorage.removeItem('mid')}catch(e){}};
+if(location.hash==='#mid'){var o=get(),t=o&&o.u===me.u&&L[o.i];history.replaceState(null,'',me.u);if(t){var go=function(){t.scrollIntoView({block:'start'})};go();if(D.fonts)D.fonts.ready.then(function(){if(Math.abs(t.getBoundingClientRect().top)<innerHeight*2)go()})}}
+addEventListener('scroll',function(){if(!tm)tm=setTimeout(function(){tm=0;save()},500)},{passive:true});addEventListener('pagehide',function(){if(tm)save()})}
 })()
