@@ -24,7 +24,7 @@ def run(d):
         else:
             order('<header class="top">','aria-label="보기 설정"','<article','<h1','<nav class="pn"','<footer>')
             if 'class="play"' in x: order('<h1','class="look"','<p class="v"><a href="#v">','<details class="fold vid" id="v"','class="play"','<nav class="pn"')
-            if not p.startswith('juyeok/'): order('<article class="pg ab"><!--hero--><div class="at k-','<p class="bt">','<h1>','</h1><p class="look">','<img class="big1" src="/art/','<p class="cap">','<h2>','<h2>함께 읽기</h2><div class="qt">','<h2>오해하기 쉬운 곳</h2>','<b>물음.</b>','<h2>확인한 글</h2>','<nav class="pn"')
+            if not p.startswith('juyeok/'): order('<article class="pg ab"><!--hero--><div class="at k-','<p class="bt">','<h1>','</h1><p class="look">','<img class="big1" src="/art/','<p class="cap">','<h2>','<h2>함께 읽기</h2><div class="qt">','<h2>오해하기 쉬운 곳</h2>','<b>물음.</b>','<h2>이 글의 바탕</h2><dl class="bt0">' if '이 글의 바탕' in x else '<h2>확인한 글</h2>','<nav class="pn"')
         no(x.count('<!--cm-->')==(1 if cu and p.count('/')>1 and p!='juyeok/guide/fixes/index.html' else 0),'댓글 자리가 없거나 잘못 들어갔다')
         if '<!--cm-->' in x: order('<nav class="pn"','<!--cm-->','</article>','<!--more-->','<footer>')
         no('<iframe' not in x,'영상 창을 바로 넣지 않는다');no(x.count('class="play"')<=1,'영상은 한 쪽에 하나')

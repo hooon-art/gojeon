@@ -64,6 +64,7 @@ def book(k,B):
         for b in (S/f'{s}.txt').read_text().split('## ')[1:]:
             h,*L=[x for x in b.split('\n') if x];o+=f'<h2>{e(h)}</h2>'
             if h=='확인한 글': o+='<ul>'+''.join('<li>{} <a href="{}" target="_blank" rel="noopener">{}</a></li>'.format(*map(e,x.split(' | '))) for x in L)+'</ul>';continue
+            if h=='이 글의 바탕': o+='<dl class="bt0">'+''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(*(re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',r'<a href="\2" target="_blank" rel="noopener">\1</a>',e(y)) for y in z.split(' | '))) for z in L)+'</dl>';continue
             if h=='함께 읽기': o+=f'<div class="qt"><p class="lb">{e(q["인용 자리"])}</p><p class="han" lang="{B["말"]}">{e(q["원문"])}</p><p class="ko">{e(q["옮김"])}</p></div>'
             o+=''.join(line(k,B,x) for x in L)+'\n'
             if h=='함께 읽기': o+=f'<h2>오해하기 쉬운 곳</h2><p>{e(q["오해하기 쉬운 곳"])}</p><p class="ask0"><b>물음.</b> {e(q["물음"])}</p>\n'
