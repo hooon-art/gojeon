@@ -1,7 +1,7 @@
 """모든 쪽에 새 모습(2027-01-01, 책장과 색 면과 옛 그림)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
 머리 띠, 책과 글 머리의 색 면(책 이름, 제목, 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
 import re,html,json,hashlib,urllib.parse
-from 책장그림 import hero
+from 책장그림 import hero,tower
 e=html.escape
 def rows(p): return [[y.strip() for y in l.split(' | ')] for l in p.read_text().splitlines() if l.strip() and l[0]!='#']
 def card(p,tags,cls=''):
@@ -30,7 +30,7 @@ class Look:
         url={r[6]:r[7] for r in s.shelf}
         sh=''.join(f'<a class="k-{k}" href="{url[k]}"><b>{e(b[0])}</b><span>{e(s.name[k])}</span>{s.scene(k,b[3])}</a>' for k,b in s.bk.items())
         w=''.join(f'<a href="/{p}/"><b>{e(a)}</b><span>{e(s.P[p]["h"])} <i>{e(s.P[p]["b"])}</i></span><img src="/art/s/{s.P[p]["i"]}.webp" alt="" width="720" height="480" loading="lazy"></a>' for a,p in rows(s.d/'src/고민.txt'))
-        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen),('<!--그림책장-->',hero())):
+        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen),('<!--그림책장-->',hero()),('<!--책탑-->',tower())):
             assert a in t,a;t=t.replace(a,b)
         return t
     def run(s):

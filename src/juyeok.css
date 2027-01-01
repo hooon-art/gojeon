@@ -97,7 +97,7 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 .say{position:absolute;z-index:6;top:0;left:max(var(--g),calc(50% - 656px + var(--g)));margin:0;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:.3em;font-size:19px;line-height:1.35;font-weight:600;pointer-events:none}.t0 .top a.nm{visibility:hidden}
 .stage{position:relative}
 #push{display:block;width:100%;min-height:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto}
-#push svg{display:block;width:100%;height:min(calc(var(--W)*.581),calc(var(--H) - 64px));min-height:430px}#push text{fill:#efe8da}#push .tt{font:400 168px var(--gb)}#push .ql{font:600 34px "IBM Plex Sans KR",sans-serif}#push .jeon .tt{fill:#f0573a}#push .sm1{display:none}#push{--dy:330px;--s:-60px}#push .pen{font:400 84px var(--gb);opacity:0;transition:opacity .15s .55s}
+#push svg{display:block;width:100%;height:min(calc(var(--W)*.581),calc(var(--H) - 64px));min-height:430px}#push text{fill:#efe8da}#push .tt{font:400 168px var(--gb)}#push .ql{font:600 34px "IBM Plex Sans KR",sans-serif}#push .sd{fill:#a8741f}#push .jeon .sd{fill:#8a2412}#push .jeon .fc{fill:#f0573a}#push .sm1{display:none}#push{--dy:330px;--s:-60px}#push .pen{font:400 84px var(--gb);opacity:0;transition:opacity .15s .55s}
 .cat{transition:transform .35s;}.jeon{transform-box:fill-box;transform-origin:70% 90%;transform:rotate(9deg)}#push:hover .p0{transform:translate(7px)}
 .off .pen{opacity:1!important}.p1,.p2,.off .p0{opacity:0}.off .p1{animation:p1 .85s}.off .p2{opacity:1;animation:p2 .85s}@keyframes p1{0%,99%{opacity:1;transform:translate(0)}35%{opacity:1;transform:translate(22px)}}@keyframes p2{0%,99%{opacity:0}100%{opacity:1}}.off .jeon{animation:fall 1s forwards}
 @keyframes fall{0%{transform:rotate(9deg);animation-timing-function:cubic-bezier(.5,0,1,.7)}55%{transform:translate(calc(20px + var(--s,-40px)),var(--dy,500px)) rotate(92deg);animation-timing-function:ease-out}72%{transform:translate(calc(30px + var(--s,-40px)),calc(var(--dy,500px) - 80px)) rotate(108deg);animation-timing-function:ease-in}100%{transform:translate(calc(36px + var(--s,-40px)),var(--dy,500px)) rotate(98deg)}}
@@ -120,3 +120,6 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 @media(prefers-reduced-motion:reduce){.cat,.six .f img,.six a>span::after{transition:none}.off .jeon{animation-duration:.01s!important}}
 /* 안내 창 */.priv .at{display:block;min-height:0;margin:0;padding:0;background:none;color:inherit}.priv .at>div:first-child{padding:0}.priv .at h1{font-size:30px}.priv .at .look{font:inherit;margin-bottom:12px}
 .lost{margin:0 0 40px}.lost img{display:block;width:min(420px,100%);height:auto}
+/* 고민으로 고르기: 왼쪽에 책 탑, 오른쪽에 고민 여섯 줄 */
+.hm0>#ask{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,calc(var(--W)*.05),80px);align-items:center}.tw{display:block;width:100%;max-width:400px;height:auto;margin:auto}#ask .worry{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.hm0>#ask{grid-template-columns:minmax(0,1fr)}.tw{max-width:250px}}
