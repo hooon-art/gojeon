@@ -1,0 +1,8 @@
+# 첫 화면 '오늘은 뭐가 걸려요?'. 한 줄에 하나, 보이는 차례대로
+# 고민 한마디 | 글
+다 읽었는데 남은 게 없어요 | gyeokmong/reading
+싫다는 말을 못 하겠어요 | zarathustra/three-changes
+울고 싶은데 자리가 없어요 | yeolha/cry
+같은 걸 자꾸 물어보게 돼요 | juyeok/guide/coin
+자기 말만 맞대요 | uisan/center
+무서워서 못 건너겠어요 | yeolha/river
