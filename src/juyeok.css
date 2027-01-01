@@ -125,3 +125,6 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 @media(max-width:760px){.hm0>#ask{grid-template-columns:minmax(0,1fr)}.tw{max-width:250px}}
 /* 틀어만 놓으세요: 헤드폰을 쓰고 설거지하는 사람. 싱크대가 면의 아래 끝에 놓인다 */
 .hm0 .cov{display:flex;align-items:flex-end;justify-content:center;background:light-dark(#fff,#26221e);border-bottom:12px solid #c9b391}.hm0 .cov img{position:static;width:100%;height:auto;object-fit:contain;margin:40px 0 0}
+/* 덮은 것은 당신 탓이 아닙니다: 덮은 책 위에서 자는 고양이. 책이 면의 아래 끝에 놓인다 */
+.hm0>#about{padding-bottom:0}#about>div{grid-area:1/2/3/3;padding-bottom:88px}#about .zz{display:block;grid-area:2/1;align-self:end;width:min(100%,460px);height:auto}
+@media(max-width:760px){#about>div{grid-area:auto;padding-bottom:12px}#about .zz{grid-area:3/1;width:min(100%,330px);margin:auto}}
