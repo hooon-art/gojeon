@@ -99,6 +99,13 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 #push svg{display:block;width:100%;height:min(calc(var(--W)*.581),calc(var(--H) - 64px));min-height:430px}#push text{fill:#efe8da}#push .tt{font:400 168px var(--gb)}#push .ql{font:600 34px "IBM Plex Sans KR",sans-serif}#push .sd{fill:#a8741f}#push .jeon .sd{fill:#8a2412}#push .jeon .fc{fill:#f0573a}#push .sm1{display:none}#push{--dy:330px;--s:-60px}#push .pen{font:400 84px var(--gb);opacity:0;transition:opacity .15s .55s}
 .cat{transition:transform .35s;}.jeon{transform-box:fill-box;transform-origin:70% 90%;transform:rotate(9deg)}#push:hover .p0{transform:translate(7px)}
 .off .pen{opacity:1!important}.p1,.p2,.off .p0{opacity:0}.off .p1{animation:p1 .85s}.off .p2{opacity:1;animation:p2 .85s}@keyframes p1{0%,99%{opacity:1;transform:translate(0)}35%{opacity:1;transform:translate(22px)}}@keyframes p2{0%,99%{opacity:0}100%{opacity:1}}.off .jeon{animation:fall 1s forwards}
+/* 누르기 전의 고양이: 이쪽을 한 번 돌아보고, '전'을 톡톡 건드려 본다 */
+.stage:not(.off) .p0{animation:c0 8s 1.5s infinite}.stage:not(.off) .p1{animation:c1 8s 1.5s infinite}.stage:not(.off) .p2{animation:c2 8s 1.5s infinite}.stage:not(.off) .jeon{animation:rock 8s 1.5s infinite}.stage:not(.off) .tag{animation:sway 8s 1.5s infinite}
+@keyframes c0{0%,24%{opacity:1}24.1%,61%{opacity:0}61.1%,100%{opacity:1}}@keyframes c2{0%,24%{opacity:0}24.1%,42%{opacity:1}42.1%,100%{opacity:0}}
+@keyframes c1{0%,42%{opacity:0;transform:none}42.1%{opacity:1;transform:none}46%{opacity:1;transform:translate(var(--r,16px))}49%{opacity:1;transform:translate(2px)}52%{opacity:1;transform:translate(var(--r,16px))}55%,61%{opacity:1;transform:none}61.1%,100%{opacity:0;transform:none}}
+@keyframes rock{0%,45%{transform:rotate(9deg)}47%{transform:rotate(15deg)}49.5%{transform:rotate(7deg)}51%{transform:rotate(9deg)}53%{transform:rotate(17deg)}56%{transform:rotate(5deg)}59%{transform:rotate(11deg)}62%,100%{transform:rotate(9deg)}}
+.tag{transform-box:fill-box;transform-origin:50% 0}@keyframes sway{0%,24%{transform:none}27%{transform:rotate(2.5deg)}31%{transform:rotate(-2deg)}35%{transform:rotate(1deg)}39%,100%{transform:none}}
+.tag .pp{fill:#fbf7ec;stroke:#1b1815;stroke-width:1.5}.tag .st{stroke:#fbf7ec;stroke-width:2;fill:none}.tag circle{fill:#1b1815}#push .tag text{fill:#1b1815;font:400 28px var(--gb)}.tag .b{opacity:0}.off .tag .b{opacity:1}.off .tag .a{opacity:0}@media(hover:hover){#push:hover .pp{fill:#f3c65c}}
 @keyframes fall{0%{transform:rotate(9deg);animation-timing-function:cubic-bezier(.5,0,1,.7)}55%{transform:translate(calc(20px + var(--s,-40px)),var(--dy,500px)) rotate(92deg);animation-timing-function:ease-out}72%{transform:translate(calc(30px + var(--s,-40px)),calc(var(--dy,500px) - 80px)) rotate(108deg);animation-timing-function:ease-in}100%{transform:translate(calc(36px + var(--s,-40px)),var(--dy,500px)) rotate(98deg)}}
 
 
@@ -111,12 +118,12 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 @media(max-width:760px){.top nav a.tx{display:none}.top a.nm{font-size:23px}
 .at,.wn{grid-template-columns:minmax(0,1fr);min-height:0;margin-bottom:40px}.at>div:first-child,.wn>div:first-child{padding:32px calc(50vw/var(--z) - var(--w)/2)}.at>.big1{aspect-ratio:3/2;height:auto}.at>.f,.wn>.f{min-height:0;height:300px}.at+.cap{margin:-28px 0 32px}.ab>h2,.wg h2{font-size:28px;margin-top:56px}.ab .qt,.say2{padding:22px 0 20px}.ask0{font-size:24px}
 .at.gua{grid-template-columns:minmax(0,1fr) 92px;gap:0 20px;padding-block:28px 32px}.at.gua .fig{gap:8px}.at.gua .hd .ln i{height:10px}.at.gua .when{font-size:17px}
-.say{left:18px;max-width:10em;font-size:16px;line-height:1.25}#push .lg1{display:none}#push .sm1{display:block;height:auto}#push .tt{font-size:52px}#push .ql{font-size:18px}#push .pen{font-size:30px}
+.say{left:18px;max-width:10em;font-size:16px;line-height:1.25}#push .lg1{display:none}#push .sm1{display:block;height:auto}#push .tt{font-size:52px}#push .ql{font-size:18px}#push .pen{font-size:30px}#push .tag text{font-size:16px}#push{--r:5px}
 
 .off .jeon{animation-name:fallm}@keyframes fallm{0%{transform:rotate(9deg);animation-timing-function:cubic-bezier(.5,0,1,.7)}60%{transform:translate(-20px,205px) rotate(92deg);animation-timing-function:ease-out}76%{transform:translate(-24px,180px) rotate(106deg);animation-timing-function:ease-in}100%{transform:translate(-26px,205px) rotate(98deg)}}
 .worry a{grid-template-columns:minmax(0,1fr) 96px}.worry img{width:96px}.worry i{display:block;margin:0}
 .hm0>#video{display:block;padding-inline:0}#video>div{padding:56px 18px 40px}#how ol{grid-template-columns:repeat(2,minmax(0,1fr))}#how b{font-size:22px}.hm0>#about{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media(prefers-reduced-motion:reduce){.cat,.six a::before{transition:none}.off .jeon{animation-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce){.cat,.six a::before{transition:none}.stage:not(.off) :is(.p0,.p1,.p2,.jeon,.tag){animation:none}.off .jeon{animation-duration:.01s!important}}
 /* 안내 창 */.priv .at{display:block;min-height:0;margin:0;padding:0;background:none;color:inherit}.priv .at>div:first-child{padding:0}.priv .at h1{font-size:30px}.priv .at .look{font:inherit;margin-bottom:12px}
 .lost{margin:0 0 40px}.lost img{display:block;width:min(420px,100%);height:auto}
 /* 고민으로 고르기: 왼쪽에 책 탑, 오른쪽에 고민 여섯 줄 */
