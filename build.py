@@ -49,6 +49,7 @@ def line(k,B,x):
         f,t,s,u,z=map(e,x[4:].split(' | '));w,h=z.split('x')
         return f'<figure class="pic{" tall" if int(h)>int(w) else ""}"><img src="/{k}/{f}" alt="{t}" loading="lazy" width="{w}" height="{h}"><figcaption>{nb(t)} <a href="{u}" target="_blank" rel="noopener">{s}</a></figcaption></figure>'
     return f'<p>{nb(e(x,quote=False))}</p>'
+LN=lambda y:re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',r'<a href="\2" target="_blank" rel="noopener">\1</a>',e(y))
 PS={}
 def book(k,B):
     S=d/'src'/k;P=[]
@@ -63,8 +64,7 @@ def book(k,B):
         o=''
         for b in (S/f'{s}.txt').read_text().split('## ')[1:]:
             h,*L=[x for x in b.split('\n') if x];o+=f'<h2>{e(h)}</h2>'
-            if h=='확인한 글': o+='<ul>'+''.join('<li>{} <a href="{}" target="_blank" rel="noopener">{}</a></li>'.format(*map(e,x.split(' | '))) for x in L)+'</ul>';continue
-            if h=='이 글의 바탕': o+='<dl class="bt0">'+''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(*(re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',r'<a href="\2" target="_blank" rel="noopener">\1</a>',e(y)) for y in z.split(' | '))) for z in L)+'</dl>';continue
+            if h=='이 글의 바탕': o+='<dl class="bt0">'+''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(*(LN(y) if ' // ' not in y else ''.join('<span>'+LN(q0)+'</span>' for q0 in y.split(' // ')) for y in z.split(' | '))) for z in L)+'</dl>';continue
             if h=='함께 읽기': o+=f'<div class="qt"><p class="lb">{e(q["인용 자리"])}</p><p class="han" lang="{B["말"]}">{e(q["원문"])}</p><p class="ko">{e(q["옮김"])}</p></div>'
             o+=''.join(line(k,B,x) for x in L)+'\n'
             if h=='함께 읽기': o+=f'<h2>오해하기 쉬운 곳</h2><p>{e(q["오해하기 쉬운 곳"])}</p><p class="ask0"><b>물음.</b> {e(q["물음"])}</p>\n'

@@ -13,7 +13,8 @@
 마지막 문장의 ‘펼쳐지고 있다’로 옮긴 말은 영어로 이볼브드입니다. 진화라는 말의 뿌리인데, 초판에서 이 꼴은 여기 한 번 나옵니다. 맨 마지막 낱말입니다. 진화를 뜻하는 명사 이볼루션은 초판에 나오지 않고 1872년 6판에 처음 쓰였습니다.
 이 문장은 곧 바뀌었습니다. 몇 주 뒤에 나온 2판에서 다윈은 ‘창조주가’라는 말을 더했습니다. 숨결을 불어넣은 이가 누구인지를 적은 것입니다. 여기서 옮긴 초판에는 그 말이 없습니다. 같은 문단을 판마다 견주어 읽는 재미가 있습니다.
 굶주림과 죽음이라는 말 바로 뒤에 장엄함이라는 말이 옵니다. 다윈은 둘 가운데 하나를 지우지 않습니다. 우리는 이 끝을, 슬픈 것을 다 본 뒤에도 아름답다고 말하는 사람의 목소리로 읽습니다.
-## 확인한 글
-영어 원문 | https://www.gutenberg.org/ebooks/1228 | 찰스 다윈, 『종의 기원』 1859년 초판
-2판에서 더해진 말 | https://darwin-online.org.uk/EditorialIntroductions/Chancellor_Origin2nd.html | 2판 소개, 다윈 온라인
-이볼루션이 처음 쓰인 판 | https://darwin-online.org.uk/EditorialIntroductions/Freeman_OntheOriginofSpecies.html | 판마다 달라진 곳, 다윈 온라인
+## 이 글의 바탕
+원문 | 찰스 다윈, 『종의 기원』 1859년 초판. [구텐베르크 프로젝트](https://www.gutenberg.org/ebooks/1228)의 영어를 옮겼습니다.
+옮긴 곳 | 14장, 곧 책의 마지막 세 문단입니다. 빠짐없이 옮겼습니다.
+저희가 쓴 곳 | 여는 글과 소제목, 그리고 ‘함께 읽기’부터는 원문이 아니라 저희가 쓴 글입니다.
+더 찾아본 글 | 2판에서 더해진 말: [2판 소개, 다윈 온라인](https://darwin-online.org.uk/EditorialIntroductions/Chancellor_Origin2nd.html) // 이볼루션이 처음 쓰인 판: [판마다 달라진 곳, 다윈 온라인](https://darwin-online.org.uk/EditorialIntroductions/Freeman_OntheOriginofSpecies.html)
