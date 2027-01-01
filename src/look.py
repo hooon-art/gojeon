@@ -1,6 +1,7 @@
 """모든 쪽에 새 모습(2027-01-01, 흰 벽과 펼친 책과 검은 고양이)을 입힌다. build.py가 끝에 부른다. 몇 번을 돌려도 같은 결과가 나온다.
 머리 띠, 책과 글 위의 벽(책 이름, 제목, 펼친 책 그림), 글의 자료 그림, 주역 첫 쪽의 그림 차례, 글 끝의 '이어서 읽기', 찾기용 posts.json"""
 import re,html,json,hashlib,urllib.parse
+from 책장그림 import hero
 e=html.escape
 def rows(p): return [[y.strip() for y in l.split(' | ')] for l in p.read_text().splitlines() if l.strip() and l[0]!='#']
 def card(p,tags,cls=''):
@@ -29,14 +30,14 @@ class Look:
         url={r[6]:r[7] for r in s.shelf}
         sh=''.join(f'<a class="k-{k}" href="{url[k]}"><b>{e(b[0])}</b><span>{e(s.name[k])}</span>{s.scene(k,b[3])}</a>' for k,b in s.bk.items())
         w=''.join(f'<a href="/{p}/"><b>{e(a)}</b><span>{e(s.P[p]["h"])} <i>{e(s.P[p]["b"])}</i></span><img src="/art/s/{s.P[p]["i"]}.webp" alt="" width="720" height="480" loading="lazy"></a>' for a,p in rows(s.d/'src/고민.txt'))
-        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" id="books" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen)):
+        for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen),('<!--그림책장-->',hero())):
             assert a in t,a;t=t.replace(a,b)
         return t
     def run(s):
         d=s.d;j=json.dumps(dict(books=[[v,f'/{k}/'] for k,v in s.full.items()],kinds=list(dict.fromkeys(s.kind.values())),posts=[{k:p[k] for k in 'hsbgu'} for p in s.P.values()]),ensure_ascii=False,separators=(',',':'))
         (d/'posts.json').write_text(j+'\n');u=(d/'src/ui.js').read_text();(d/'ui.js').write_text(u);v=lambda t:hashlib.md5(t.encode()).hexdigest()[:8]
         UI=f'<!--ui--><script src="/ui.js?v={v(u)}" data-p="/posts.json?v={v(j)}"></script><!--/ui-->'
-        PL='<link rel="preload" href="/look/classic-a.woff2" as="font" type="font/woff2" crossorigin>'
+        PL='<link rel="preload" href="/look/hahmlet-a.woff2" as="font" type="font/woff2" crossorigin>'
         SV='<svg viewBox="0 0 24 24" aria-hidden="true">'
         for f in sorted(d.rglob('*.html')):
             if 'src' in f.relative_to(d).parts: continue
