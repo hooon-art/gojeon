@@ -170,7 +170,7 @@ footer{max-width:none;margin-top:120px;padding:52px max(var(--g),calc(50% - 620p
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 html{scroll-padding-top:76px}
 /* 머리 띠 */
-.top>div{display:flex;justify-content:space-between;height:64px}.top a.nm{font:400 26px/1 var(--gb);padding:0}.top nav{margin-right:-10px;gap:2px}.top nav a.tx{min-height:44px;padding:0;margin-right:24px;font:400 16px var(--sn);color:inherit}.top nav a.tx:hover{text-decoration:underline;text-underline-offset:6px}.top summary{font-size:22px}.set{top:60px}.prg{height:4px;background:var(--red)}.bar{top:64px}
+.top>div{display:flex;justify-content:space-between;height:64px}.top a.nm{font:400 26px/1 var(--gb);padding:0}.top nav{margin-right:-10px;gap:2px}.top nav a.tx{min-height:44px;padding:0;margin-right:24px;font:400 16px var(--sn);color:inherit}.top nav a.tx:hover{text-decoration:underline;text-underline-offset:6px}.top summary{display:flex;justify-content:center;gap:1px;font-size:22px}.top summary b{font:600 19px/1 var(--sn);margin-top:-9px}.set{top:60px}.prg{height:4px;background:var(--red)}.bar{top:64px}
 /* 벽 */
 .at,.wn,#books{background:var(--wall) url(/look/wall.webp);background-blend-mode:multiply;color:var(--on2)}
 .at,.wn{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin:0 calc(50% - 50vw/var(--z)) 56px;padding:clamp(36px,4vw,56px) calc(50vw/var(--z) - var(--w)/2);line-height:1.6}
