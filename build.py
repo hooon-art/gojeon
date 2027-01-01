@@ -99,7 +99,7 @@ LK=look.Look(d,PS,R);LK.eum=re.search(r'<div class="set">.*</div>(?=</details>)'
 NEW=[k for k in V if V[k][0]][-1];LURL=next(f"/{b}/{NEW}/#v" for b,P in PS.items() for x in P if x[2]==NEW);LISTEN=next(f'<a class="go1" href="/{b}/{NEW}/#v">{e(V[NEW][1].split(", ")[-1])} 듣기, {V[NEW][2]}</a>' for b,P in PS.items() for x in P if x[2]==NEW)
 for k,P in PS.items():
     f=d/k/'index.html';f.write_text(f.read_text().replace('<!--차례-->',LK.idx([f'{k}/{x[2]}' for x in P])))
-put('index.html',page(head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website'),LK.home((d/'src/home.html').read_text().replace('<!--표지-->',f'<a class="cov" href="{LURL}" tabindex="-1" aria-hidden="true"><img src="/film/{NEW}.webp" alt="" width="1280" height="720" loading="lazy"></a>'),LISTEN)+'<footer></footer>'))
+put('index.html',page(head('읽다 만 고전, 어려워서 덮은 책을 쉽게 다시 읽기','주역, 차라투스트라처럼 이름은 익숙한데 끝까지 읽지 못한 고전을 막힌 데부터 쉬운 우리말로 풀어 읽습니다.','/','website'),LK.home((d/'src/home.html').read_text().replace('<!--표지-->',f'<a class="cov" href="{LURL}" tabindex="-1" aria-hidden="true"><img src="/look/woman-dish.webp" alt="" width="1500" height="837" loading="lazy"></a>'),LISTEN)+'<footer></footer>'))
 # 운영 정보: 모든 쪽 맨 아래에 같은 줄을 넣는다. 고칠 곳은 여기 하나뿐이다. 안내 글은 src/안내/
 # 상호는 일부러 비워 둔다(이름과 번호만 적기로 함). 채우면 상호와 대표로 나온다. 메일 주소는 첫 화면 안내에만 둔다
 OWN={'상호':'','대표':'이도훈','번호':'124-70-08577'}

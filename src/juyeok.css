@@ -123,3 +123,5 @@ main.hm0,:root[data-size] main.hm0{max-width:none;padding:0;line-height:1.7;font
 /* 고민으로 고르기: 왼쪽에 책 탑, 오른쪽에 고민 여섯 줄 */
 .hm0>#ask{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(24px,calc(var(--W)*.05),80px);align-items:center}.tw{display:block;width:100%;max-width:400px;height:auto;margin:auto}#ask .worry{grid-template-columns:minmax(0,1fr)}
 @media(max-width:760px){.hm0>#ask{grid-template-columns:minmax(0,1fr)}.tw{max-width:250px}}
+/* 틀어만 놓으세요: 이어폰을 끼고 설거지하는 사람. 싱크대가 면의 아래 끝에 놓인다 */
+.hm0 .cov{display:flex;align-items:flex-end;justify-content:center;background:light-dark(#fff,#26221e);border-bottom:12px solid #c9b391}.hm0 .cov img{position:static;width:100%;height:auto;object-fit:contain;margin:40px 0 0}
