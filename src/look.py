@@ -8,6 +8,7 @@ def card(p,tags,cls=''):
     im=f'<span class="im"><img src="/art/s/{p["i"]}.webp" alt="" loading="lazy" width="720" height="480"></span>'
     return f'<a class="bk{cls}" href="{p["u"]}">{im}<small>{"".join(f"<i>{e(t)}</i>" for t in tags)}</small><div><b>{e(p["h"])}</b><span>{e(p["s"])}</span></div></a>'
 def text(x): return html.unescape(re.sub('<[^>]+>','',x)).strip()
+def vert(q): return ' '.join('<i>'+re.sub('“(.+?)”',r'<em>\1</em>',e(l.rstrip(',')))+'</i>' for l in q.replace('\u2060','').split('/'))  # 세로쓰기: 따옴표 대신 방점, 쉼표 대신 줄 바꿈
 class Look:
     def __init__(s,d,books,shelf):
         s.d=d;s.pic={r[0]:r[1:] for r in rows(d/'src/자료.txt')};s.P={};s.shelf=shelf;s.bk={r[0]:r[1:] for r in rows(d/'src/책그림.txt')}
@@ -28,7 +29,7 @@ class Look:
     def home(s,t,listen):
         s.first=[r[0] for r in rows(s.d/'src/첫화면글.txt')];lz=' loading="lazy"'
         url={r[6]:r[7] for r in s.shelf}
-        sh=''.join(f'<a class="k-{k}" href="{url[k]}"><b>{e(b[0])}</b><span>{e(s.name[k])}</span>{s.scene(k,b[3])}</a>' for k,b in s.bk.items())
+        sh=''.join(f'<a href="{url[k]}"><b>{vert(b[0])}</b> <span>{e(s.name[k])}</span></a>' for k,b in s.bk.items())
         w=''.join(f'<a href="/{p}/"><b>{e(a)}</b><span>{e(s.P[p]["h"])} <i>{e(s.P[p]["b"])}</i></span><img src="/art/s/{s.P[p]["i"]}.webp" alt="" width="720" height="480" loading="lazy"></a>' for a,p in rows(s.d/'src/고민.txt'))
         for a,b in (('<!--고민-->',w),('<!--책장-->',f'<nav class="six" aria-label="책장">{sh}</nav>'),('<!--듣기-->',listen),('<!--그림책장-->',hero()),('<!--책탑-->',tower())):
             assert a in t,a;t=t.replace(a,b)
@@ -65,7 +66,7 @@ class Look:
                 x,n=re.subn(r'(<article[^>]*>)(\s*<h1>.*?</h1><p class="look">.*?</p>)',lambda m:f'{m[1]}<!--hero--><div class="at ca"><div><!--/hero-->{m[2]}<!--hend--></div></div><!--/hend-->',x,count=1,flags=re.S);assert n,p
             elif k in s.bk:  # 책 첫 쪽: 옛 그림과 물음 하나
                 x=re.sub(r'<p class="q">.*?</p>','',x)
-                x,n=re.subn(r'<div class="wn[^"]*">(<div>.*?)(</div>)(?:<img[^>]*>|<span class="[pf][^"]*">.*?</span>)(</div>)',lambda m:f'<div class="wn k-{k}">{m[1]}<p class="q">{e(s.bk[k][0])}</p>{m[2]}{s.scene(k,s.bk[k][3])}{m[3]}',x,count=1,flags=re.S);assert n,p
+                x,n=re.subn(r'<div class="wn[^"]*">(<div>.*?)(</div>)(?:<img[^>]*>|<span class="[pf][^"]*">.*?</span>)(</div>)',lambda m:f'<div class="wn k-{k}">{m[1]}<p class="q">{e(s.bk[k][0].replace("/"," "))}</p>{m[2]}{s.scene(k,s.bk[k][3])}{m[3]}',x,count=1,flags=re.S);assert n,p
             x=x.replace(PL,'').replace('<link href="/juyeok/assets/site.css',PL+'<link href="/juyeok/assets/site.css',1)
             if p!='.' or f.name!='index.html': x=x.replace('<!--site--><div class="site">','<!--site--><div class="site"><p class="mt">덮은 것은 당신 탓이 아닙니다</p>',1)
             f.write_text(x.replace('</body>',UI+'</body>'))
