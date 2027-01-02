@@ -8,7 +8,9 @@ def card(p,tags,cls=''):
     im=f'<span class="im"><img src="/art/s/{p["i"]}.webp" alt="" loading="lazy" width="720" height="480"></span>'
     return f'<a class="bk{cls}" href="{p["u"]}">{im}<small>{"".join(f"<i>{e(t)}</i>" for t in tags)}</small><div><b>{e(p["h"])}</b><span>{e(p["s"])}</span></div></a>'
 def text(x): return html.unescape(re.sub('<[^>]+>','',x)).strip()
-def vert(q): return ' '.join('<i>'+re.sub('“(.+?)”',r'<em>\1</em>',e(l.rstrip(',')))+'</i>' for l in q.replace('\u2060','').split('/'))  # 세로쓰기: 따옴표 대신 방점, 쉼표 대신 줄 바꿈
+def vert(q):  # 세로쓰기: 따옴표 대신 방점, 쉼표 대신 줄 바꿈. 낱말 사이는 빈칸 크기가 아니라 <u>의 여백으로 벌린다(아이폰에서 글자가 겹쳤다)
+    w=lambda l:' '.join('<u>'+re.sub('“(.+?)”',r'<em>\1</em>',e(a))+'</u>' for a in l.rstrip(',').split())
+    return ' '.join(f'<i>{w(l)}</i>' for l in q.replace('\u2060','').split('/'))
 class Look:
     def __init__(s,d,books,shelf):
         s.d=d;s.pic={r[0]:r[1:] for r in rows(d/'src/자료.txt')};s.P={};s.shelf=shelf;s.bk={r[0]:r[1:] for r in rows(d/'src/책그림.txt')}
